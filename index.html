@@ -301,6 +301,23 @@ td{border-bottom-color:#E6F6EE}
 .modal{border-radius:18px;border-top:4px solid #10B981}
 .toast{background:#065F46}
 .mb{background:rgba(2,44,34,.45)}
+
+/* idle countdown */
+#nwIdle{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(2,44,34,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+#nwIdle.on{display:flex}
+#nwIdle .iw-card{width:min(400px,100%);background:#fff;border-radius:22px;padding:28px 26px 22px;text-align:center;border-top:4px solid #10B981;box-shadow:0 30px 60px rgba(2,44,34,.3)}
+#nwIdle .iw-ring{position:relative;width:110px;height:110px;margin:0 auto 12px}
+#nwIdle svg{width:110px;height:110px;transform:rotate(-90deg)}
+#nwIdle circle{fill:none;stroke-width:9}
+#nwIdle .iw-bg{stroke:#D1FAE5}
+#nwIdle .iw-fg{stroke:#10B981;stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset 1s linear}
+#nwIdle .iw-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:#065F46}
+#nwIdle h3{margin:4px 0 6px;color:#065F46;font-size:21px}
+#nwIdle p{margin:0 0 18px;color:#4D6B60;font-size:14.5px;line-height:1.5}
+#nwIdle .iw-row{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+#nwIdle button{height:48px;border-radius:13px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#nwIdle .iw-out{background:#fff;border:1px solid #CBE9DB;color:#065F46}
+#nwIdle .iw-stay{border:0;color:#fff;background:linear-gradient(135deg,#10B981,#047857);box-shadow:0 10px 22px rgba(5,150,105,.25)}
 /* ===== Emerald sign-in (matches northworld.co.ke) ===== */
 #auth{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#F7FDFA;color:#0B2B22;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 #auth .au-hero{height:100%;min-height:0;padding:clamp(14px,2vw,24px);color:#065F46;background:
@@ -2370,7 +2387,7 @@ const NW_FIREBASE = {
   appId: "1:721115244498:web:4e947d9829025b536b4a0b"
 };
 const NW_OWNER_EMAIL = "northworldm@gmail.com";          // e.g. "northworldsupermarket@gmail.com"
-const NW_IDLE_MINUTES = 20;         // sign out after this many minutes of no activity
+const NW_IDLE_MINUTES = 5;         // sign out after this many minutes of no activity
 
 {
 const FB = !!(NW_FIREBASE.apiKey && NW_FIREBASE.projectId && typeof firebase !== 'undefined');
@@ -2539,10 +2556,43 @@ async function countPending(){ try{ const q = await db.collection('users').where
 
 /* ---------- idle sign-out ---------- */
 function startIdle(){
-  const reset = () => { clearTimeout(A.idle); A.idle = setTimeout(() => nwSignOut('You were signed out after ' + NW_IDLE_MINUTES + ' minutes of no activity.'), NW_IDLE_MINUTES * 60000); };
-  if(!A.idleBound){ ['click','keydown','touchstart','scroll'].forEach(ev => addEventListener(ev, () => { if(A.profile) reset(); }, {passive: true})); A.idleBound = true; }
-  reset();
+  const LIMIT = NW_IDLE_MINUTES * 60000, WARN = 60000;
+  A.last = Date.now();
+  if(!A.idleBound){
+    ['click','keydown','touchstart','scroll','mousemove','input'].forEach(ev => addEventListener(ev, () => {
+      if(!A.profile) return;
+      if(A.warnOn && ev === 'mousemove') return;
+      if(!A.warnOn) A.last = Date.now();
+    }, {passive: true}));
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') idleTick(); });
+    A.idleBound = true;
+  }
+  clearInterval(A.idle);
+  A.idle = setInterval(idleTick, 1000);
+  function idleTick(){
+    if(!A.profile){ hideWarn(); clearInterval(A.idle); return; }
+    const left = LIMIT - (Date.now() - A.last);
+    if(left <= 0){ hideWarn(); clearInterval(A.idle); nwSignOut('For your security you were signed out after ' + NW_IDLE_MINUTES + ' minutes of no activity. Please sign in again.'); return; }
+    if(left <= WARN) showWarn(Math.ceil(left / 1000)); else hideWarn();
+  }
+  window.idleTick = idleTick;
 }
+function showWarn(sec){
+  let w = document.getElementById('nwIdle');
+  if(!w){
+    w = document.createElement('div'); w.id = 'nwIdle';
+    w.innerHTML = `<div class="iw-card"><div class="iw-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="iw-bg"/><circle cx="60" cy="60" r="52" class="iw-fg" id="nwIdleArc"/></svg><b id="nwIdleN">60</b></div>
+      <h3>Are you still there?</h3><p>No activity for a while. For security you will be signed out in <b id="nwIdleS">60</b> seconds.</p>
+      <div class="iw-row"><button class="iw-out" onclick="nwSignOut('You signed out.')">Sign out now</button><button class="iw-stay" onclick="nwStay()">Stay signed in</button></div></div>`;
+    document.body.appendChild(w);
+  }
+  A.warnOn = true; w.classList.add('on');
+  document.getElementById('nwIdleN').textContent = sec;
+  document.getElementById('nwIdleS').textContent = sec;
+  document.getElementById('nwIdleArc').style.strokeDashoffset = (326.7 * (1 - sec / 60)).toFixed(1);
+}
+function hideWarn(){ const w = document.getElementById('nwIdle'); if(w) w.classList.remove('on'); A.warnOn = false; }
+window.nwStay = () => { A.last = Date.now(); hideWarn(); };
 
 /* ---------- sidebar: who is signed in ---------- */
 const _bs = buildShell;
