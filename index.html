@@ -14,11 +14,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{
-  --bg:#f4f6f1;--panel:#fff;--ink:#13200f;--muted:#5f6b58;--line:#e2e7dc;
-  --navy:#14320f;--navy2:#1d4a17;--brand:#2d6a1f;--brand2:#3a7d2a;--brandSoft:#edf2e4;
-  --accent:#7a8c4a;--accentSoft:#f1f4e8;
-  --green:#15803d;--greenSoft:#e7f6ec;--red:#c23a2b;--redSoft:#fdeceA;--amber:#b56b00;--amberSoft:#fff4df;
-  --r:12px;--sh:0 1px 2px rgba(20,50,15,.05),0 2px 8px rgba(20,50,15,.04);
+  --bg:#F4FBF7;--panel:#fff;--ink:#0B2B22;--muted:#4D6B60;--line:#D6EFE4;
+  --navy:#065F46;--navy2:#047857;--brand:#047857;--brand2:#059669;--brandSoft:#D1FAE5;
+  --accent:#6EE7B7;--accentSoft:#FEF3C7;
+  --green:#059669;--greenSoft:#D1FAE5;--red:#c23a2b;--redSoft:#fdeceA;--amber:#b56b00;--amberSoft:#fff4df;
+  --r:12px;--sh:0 1px 2px rgba(4,120,87,.05),0 2px 8px rgba(4,120,87,.04);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -27,33 +27,33 @@ button,input,select{font:inherit;color:inherit}
 .app{display:flex;min-height:100vh}
 /* sidebar */
 .side{width:236px;background:var(--navy);color:#d3dcc6;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{padding:16px 16px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #2a5222}
+.logo{padding:16px 16px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #D6EFE4}
 .logo{justify-content:center}.logo img{display:block;width:100%;max-width:204px;height:auto;max-height:90px;object-fit:contain;background:transparent;padding:0}
 .rhead img,.card .row>img{height:60px;width:auto;max-width:170px;object-fit:contain}
 .logo .wm b{display:block;color:#fff;font-size:16px;letter-spacing:1.4px;font-weight:800;line-height:1.1}
-.logo .wm span{font-size:10px;color:#c2caac;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
-.rolebox{margin:12px 12px 4px;background:#1d4a17;border-radius:10px;padding:9px}
-.rolebox label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9fb38f}
-.rolebox select{width:100%;margin-top:4px;background:#14320f;color:#fff;border:1px solid #3a6630;border-radius:6px;padding:6px}
+.logo .wm span{font-size:10px;color:#047857;text-transform:uppercase;letter-spacing:1.6px;font-weight:600}
+.rolebox{margin:12px 12px 4px;background:#047857;border-radius:10px;padding:9px}
+.rolebox label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#4D6B60}
+.rolebox select{width:100%;margin-top:4px;background:#065F46;color:#fff;border:1px solid #A7F3D0;border-radius:6px;padding:6px}
 .nav{padding:8px;flex:1}
-.nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#7f9670;padding:10px 12px 4px}
+.nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#6B8F80;padding:10px 12px 4px}
 .nav a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;color:#d3dcc6;text-decoration:none;cursor:pointer;margin-bottom:1px;font-weight:500}
-.nav a:hover{background:#1d4a17}
+.nav a:hover{background:#047857}
 .nav a.on{background:var(--brand2);color:#fff}
 .nav a .i{width:18px;text-align:center;opacity:.9}
 .nav a .cnt{margin-left:auto;background:var(--accent);color:#fff;border-radius:10px;font-size:10px;padding:1px 7px;font-weight:700}
 .nav a.locked{display:none}
-.sidefoot{padding:12px 16px;border-top:1px solid #2a5222;font-size:11px;color:#9fb38f;line-height:1.5}
+.sidefoot{padding:12px 16px;border-top:1px solid #D6EFE4;font-size:11px;color:#4D6B60;line-height:1.5}
 /* main */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .top h1{font-size:17px;margin:0;white-space:nowrap}
 .burger{display:none;border:0;background:none;font-size:22px;cursor:pointer;padding:0 4px}
 .gsw{position:relative;flex:1;max-width:520px;margin-left:auto}
-.gsw input{width:100%;border:1px solid var(--line);background:#f6f8f3;border-radius:10px;padding:9px 12px 9px 34px}
+.gsw input{width:100%;border:1px solid var(--line);background:#F0FDF7;border-radius:10px;padding:9px 12px 9px 34px}
 .gsw input:focus{outline:2px solid var(--brandSoft);border-color:var(--brand2);background:#fff}
 .gsw .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.gsr{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,50,15,.15);max-height:70vh;overflow:auto;display:none;z-index:30}
+.gsr{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(4,120,87,.15);max-height:70vh;overflow:auto;display:none;z-index:30}
 .gsr.on{display:block}
 .gsr .gh{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:10px 14px 4px;font-weight:700}
 .gsr .gi{padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
@@ -62,11 +62,11 @@ button,input,select{font:inherit;color:inherit}
 .sel{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
 .bell{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:38px;cursor:pointer;font-size:17px;flex-shrink:0}
 .bell b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:10px;border-radius:10px;padding:1px 6px}
-.np{position:absolute;right:22px;top:58px;width:380px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,50,15,.18);display:none;z-index:30;max-height:75vh;overflow:auto}
+.np{position:absolute;right:22px;top:58px;width:380px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(4,120,87,.18);display:none;z-index:30;max-height:75vh;overflow:auto}
 .np.on{display:block}
 .np .nh{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;display:flex}
-.np .ni{padding:9px 14px;border-bottom:1px solid #f0f3ec;cursor:pointer;display:flex;gap:10px;font-size:13px}
-.np .ni:hover{background:#f6f8f3}
+.np .ni{padding:9px 14px;border-bottom:1px solid #E6F6EE;cursor:pointer;display:flex;gap:10px;font-size:13px}
+.np .ni:hover{background:#F0FDF7}
 .content{padding:20px 22px 40px;max-width:1440px;width:100%}
 /* ui */
 .grid{display:grid;gap:14px}
@@ -83,16 +83,16 @@ button,input,select{font:inherit;color:inherit}
 .kpi.o{border-top-color:var(--accent)}.kpi.g{border-top-color:var(--green)}.kpi.rd{border-top-color:var(--red)}
 .up{color:var(--green)}.dn{color:var(--red)}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbf8}
-td{padding:9px 10px;border-bottom:1px solid #eef1ea;vertical-align:middle}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#F7FDFA}
+td{padding:9px 10px;border-bottom:1px solid #E6F6EE;vertical-align:middle}
 tr:last-child td{border-bottom:0}
 tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 .tw{overflow-x:auto}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
-.b-g{background:var(--greenSoft);color:var(--green)}.b-r{background:var(--redSoft);color:var(--red)}.b-a{background:var(--amberSoft);color:var(--amber)}.b-b{background:var(--brandSoft);color:var(--brand)}.b-n{background:#eef1ea;color:var(--muted)}.b-o{background:var(--accentSoft);color:#b45f00}
+.b-g{background:var(--greenSoft);color:var(--green)}.b-r{background:var(--redSoft);color:var(--red)}.b-a{background:var(--amberSoft);color:var(--amber)}.b-b{background:var(--brandSoft);color:var(--brand)}.b-n{background:#E6F6EE;color:var(--muted)}.b-o{background:var(--accentSoft);color:#b45f00}
 .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;white-space:nowrap}
-.btn:hover{background:#f5f7f2}
+.btn:hover{background:#F0FDF7}
 .btn.p{background:var(--brand2);border-color:var(--brand2);color:#fff}.btn.p:hover{background:var(--brand)}
 .btn.o{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.wa{background:#25D366;border-color:#25D366;color:#fff}.btn.wa:hover{background:#1ebe5b}
@@ -111,7 +111,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .alert{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px}
 .muted{color:var(--muted)}.small{font-size:12px}
 /* hero */
-.hero{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#2c5a24);color:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#10B981);color:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .hero h2{margin:0;font-size:20px}
 .hero p{margin:4px 0 0;color:#c5d2b5;font-size:13px}
 .ticker{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:12px;max-width:520px;min-width:240px}
@@ -126,7 +126,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .summary p b{color:var(--navy)}
 .speak.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.mini div{background:#f6f8f3;border-radius:10px;padding:10px}
+.mini div{background:#F0FDF7;border-radius:10px;padding:10px}
 .mini .l{font-size:11px;color:var(--muted);font-weight:600}.mini .v{font-weight:800;font-size:16px;margin-top:2px}
 .fc td{padding:7px 4px}
 /* POS */
@@ -138,7 +138,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .pt .p{color:var(--brand);font-weight:800;margin-top:6px}
 .pt .q{font-size:11px;color:var(--muted)}
 .pt.out{opacity:.4;pointer-events:none}
-.cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef1ea}
+.cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #E6F6EE}
 .cl .n{flex:1;font-weight:500}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px}
 .qty button{border:0;background:none;width:26px;height:26px;cursor:pointer;font-weight:700}
@@ -150,7 +150,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .pay button.on{border-color:var(--brand2);background:var(--brandSoft);color:var(--brand)}
 /* live */
 .feed{max-height:560px;overflow:auto}
-.fi{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #eef1ea;font-size:13px}
+.fi{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #E6F6EE;font-size:13px}
 .fi .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
 .fi .tm{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 .fi.new{animation:nw 1.5s}
@@ -159,7 +159,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 /* reports */
 .rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .rc button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer}
-.rc button:hover{border-color:var(--brand2);background:#fbfdf9}
+.rc button:hover{border-color:var(--brand2);background:#F0FDF7}
 .rc b{display:block;font-size:13px}.rc span{font-size:12px;color:var(--muted)}
 .rhead{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
 .rhead .t{font-size:18px;font-weight:800}
@@ -167,7 +167,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .fs{flex:1;min-width:110px;background:var(--brandSoft);border-radius:10px;padding:9px}
 .fs b{display:block;font-size:12px;color:var(--brand)}.fs span{font-size:11px}
 /* modal */
-.mb{position:fixed;inset:0;background:rgba(12,28,9,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mb{position:fixed;inset:0;background:rgba(2,44,34,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .mb.on{display:flex}
 .modal.wide{max-width:1040px}
 .modal{background:#fff;border-radius:14px;width:100%;max-width:500px;max-height:90vh;overflow:auto;padding:20px}
@@ -177,7 +177,7 @@ input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;pa
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:10px;z-index:60;opacity:0;transform:translateY(10px);transition:.25s;max-width:360px;font-size:13px;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .receipt{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#fafafa;border:1px dashed #bbb;padding:14px;border-radius:8px;white-space:pre;overflow:auto}
-.bar{height:8px;background:#eef1ea;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand2)}
+.bar{height:8px;background:#E6F6EE;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand2)}
 canvas{max-width:100%}
 @media(max-width:1100px){.k4,.k5{grid-template-columns:repeat(2,1fr)}.k3{grid-template-columns:1fr 1fr}.pos,.g21,.g12{grid-template-columns:1fr}}
 @media(max-width:760px){
@@ -188,57 +188,119 @@ canvas{max-width:100%}
 
 /* ================= Northworld sign-in ================= */
 body.locked .app{display:none}
-#auth{position:fixed;inset:0;z-index:9000;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f4f6f1;font-family:Inter,system-ui,sans-serif;color:#13200f;overflow:auto}
+#auth{position:fixed;inset:0;z-index:9000;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#F4FBF7;font-family:Inter,system-ui,sans-serif;color:#0B2B22;overflow:auto}
 body.locked #auth{display:grid}
 #auth .au-hero{position:relative;margin:0;padding:clamp(18px,3vw,40px);background:radial-gradient(ellipse at 45% 35%,#2b5a22 0%,#1a3f14 45%,#10280c 100%);color:#e9eedd;display:flex;min-height:100vh;overflow:hidden}
 #auth .au-frame{position:relative;flex:1;border:1.5px solid rgba(194,202,172,.35);border-radius:26px;padding:clamp(22px,3.4vw,52px);display:flex;flex-direction:column;box-shadow:inset 0 0 0 10px rgba(255,255,255,.02)}
 #auth .au-brand{display:flex;align-items:center;gap:16px}
-#auth .au-badge{width:64px;height:64px;border-radius:16px;background:#14320f;border:1px solid rgba(194,202,172,.4);display:flex;align-items:center;justify-content:center;flex:none}
+#auth .au-badge{width:64px;height:64px;border-radius:16px;background:#065F46;border:1px solid rgba(194,202,172,.4);display:flex;align-items:center;justify-content:center;flex:none}
 #auth .au-badge img{width:54px}
 #auth .au-brand b{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:2px;color:#fff}
 #auth .au-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0}
 #auth .au-center img{width:min(420px,80%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-#auth .au-rule{display:flex;align-items:center;gap:14px;width:min(380px,74%);margin:26px 0 18px;color:#c2caac}
+#auth .au-rule{display:flex;align-items:center;gap:14px;width:min(380px,74%);margin:26px 0 18px;color:#047857}
 #auth .au-rule:before,#auth .au-rule:after{content:"";flex:1;height:1px;background:rgba(194,202,172,.55)}
-#auth .au-rule i{width:10px;height:10px;border:1.5px solid #c2caac;transform:rotate(45deg)}
+#auth .au-rule i{width:10px;height:10px;border:1.5px solid #047857;transform:rotate(45deg)}
 #auth .au-tag{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(24px,2.6vw,36px);color:#e6ebc9;line-height:1.15}
 #auth .au-sub{margin-top:14px;color:#c9d3b7;letter-spacing:.8px;font-size:15px}
 #auth .au-foot{color:#b7c4a3;font-size:14px}
 #auth .au-bub{position:absolute;border:1.5px solid rgba(194,202,172,.18);border-radius:50%}
 #auth .au-side2{display:flex;align-items:center;justify-content:center;padding:32px 18px;min-height:100vh}
-#auth .au-card2{width:min(470px,100%);background:#fff;border:1px solid #e3dccb;border-radius:28px;padding:clamp(26px,3.4vw,46px);box-shadow:0 30px 60px -30px rgba(20,50,15,.25)}
+#auth .au-card2{width:min(470px,100%);background:#fff;border:1px solid #e3dccb;border-radius:28px;padding:clamp(26px,3.4vw,46px);box-shadow:0 30px 60px -30px rgba(4,120,87,.25)}
 #auth .au-mini{display:flex;align-items:center;gap:14px;color:#3b4a35;font-size:17px}
-#auth .au-mini span.au-ic{width:52px;height:52px;border-radius:13px;border:1px solid #e2e7dc;display:flex;align-items:center;justify-content:center;background:#fff}
+#auth .au-mini span.au-ic{width:52px;height:52px;border-radius:13px;border:1px solid #D6EFE4;display:flex;align-items:center;justify-content:center;background:#fff}
 #auth .au-mini img{width:44px}
-#auth h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(34px,4vw,48px);margin:26px 0 8px;letter-spacing:-.5px;line-height:1.05;color:#13200f}
+#auth h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(34px,4vw,48px);margin:26px 0 8px;letter-spacing:-.5px;line-height:1.05;color:#0B2B22}
 #auth .au-lead{color:#55624e;margin:0 0 24px;font-size:16px;line-height:1.5}
-#auth .au-tabs2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #e2e7dc;margin-bottom:26px}
-#auth .au-tabs2 button{background:none;border:0;padding:12px;font:600 17px Inter,sans-serif;color:#5f6b58;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
-#auth .au-tabs2 button.on{color:#14320f;border-color:#14320f}
-#auth label.au-l{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;margin:0 0 8px;color:#13200f}
-#auth label.au-l a{font-weight:500;color:#13200f;text-decoration:none}
+#auth .au-tabs2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #D6EFE4;margin-bottom:26px}
+#auth .au-tabs2 button{background:none;border:0;padding:12px;font:600 17px Inter,sans-serif;color:#4D6B60;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+#auth .au-tabs2 button.on{color:#065F46;border-color:#065F46}
+#auth label.au-l{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;margin:0 0 8px;color:#0B2B22}
+#auth label.au-l a{font-weight:500;color:#0B2B22;text-decoration:none}
 #auth .au-inp{position:relative;margin-bottom:20px}
-#auth input,#auth select{width:100%;height:54px;border:1px solid #dfe3d8;border-radius:14px;background:#fafbf8;padding:0 18px;font:16px Inter,sans-serif;color:#13200f;outline:none}
-#auth input:focus,#auth select:focus{border-color:#3a7d2a;box-shadow:0 0 0 3px rgba(58,125,42,.15);background:#fff}
+#auth input,#auth select{width:100%;height:54px;border:1px solid #dfe3d8;border-radius:14px;background:#F7FDFA;padding:0 18px;font:16px Inter,sans-serif;color:#0B2B22;outline:none}
+#auth input:focus,#auth select:focus{border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15);background:#fff}
 #auth .au-eye{position:absolute;right:8px;top:7px;width:40px;height:40px;border:0;background:none;cursor:pointer;color:#3b4a35;border-radius:10px}
 #auth .au-go{width:100%;height:56px;border:0;border-radius:16px;background:#1a3f14;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer;margin-top:4px}
-#auth .au-go:hover{background:#14320f}#auth .au-go:disabled{opacity:.6;cursor:wait}
-#auth .au-ghost{width:100%;height:50px;border:1px solid #dfe3d8;border-radius:14px;background:#fff;color:#14320f;font:600 16px Inter,sans-serif;cursor:pointer;margin-top:12px}
+#auth .au-go:hover{background:#065F46}#auth .au-go:disabled{opacity:.6;cursor:wait}
+#auth .au-ghost{width:100%;height:50px;border:1px solid #dfe3d8;border-radius:14px;background:#fff;color:#065F46;font:600 16px Inter,sans-serif;cursor:pointer;margin-top:12px}
 #auth .au-alt{text-align:center;color:#6b7764;margin-top:20px;font-size:15px}
-#auth .au-alt a{color:#14320f;font-weight:700;text-decoration:underline}
+#auth .au-alt a{color:#065F46;font-weight:700;text-decoration:underline}
 #auth .au-msg{border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;margin-bottom:18px}
-#auth .au-msg.au-err{background:#fdeceA;color:#9b2c1f}#auth .au-msg.au-ok{background:#e7f6ec;color:#15602e}#auth .au-msg.au-info{background:#edf2e4;color:#2d4a22}
+#auth .au-msg.au-err{background:#fdeceA;color:#9b2c1f}#auth .au-msg.au-ok{background:#D1FAE5;color:#15602e}#auth .au-msg.au-info{background:#D1FAE5;color:#2d4a22}
 #auth .au-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #auth .au-big{font-size:46px;text-align:center;margin:10px 0 0}
-#auth .au-meter{height:6px;border-radius:4px;background:#eef1ea;margin:-12px 0 18px;overflow:hidden}#auth .au-meter i{display:block;height:100%;width:0;transition:.3s}
-.whoami{margin:12px 12px 4px;background:#1d4a17;border-radius:10px;padding:10px 11px;color:#e3e9d6;font-size:13px}
-.whoami b{display:block;color:#fff;font-size:14px}.whoami span{color:#c2caac;font-size:11.5px;text-transform:uppercase;letter-spacing:1px}
-.whoami button{margin-top:8px;width:100%;background:transparent;border:1px solid #3a6630;color:#e3e9d6;border-radius:8px;padding:6px;cursor:pointer;font:inherit}
-.whoami button:hover{background:#2a5222}
+#auth .au-meter{height:6px;border-radius:4px;background:#E6F6EE;margin:-12px 0 18px;overflow:hidden}#auth .au-meter i{display:block;height:100%;width:0;transition:.3s}
+.whoami{margin:12px 12px 4px;background:#047857;border-radius:10px;padding:10px 11px;color:#e3e9d6;font-size:13px}
+.whoami b{display:block;color:#fff;font-size:14px}.whoami span{color:#047857;font-size:11.5px;text-transform:uppercase;letter-spacing:1px}
+.whoami button{margin-top:8px;width:100%;background:transparent;border:1px solid #A7F3D0;color:#e3e9d6;border-radius:8px;padding:6px;cursor:pointer;font:inherit}
+.whoami button:hover{background:#D6EFE4}
 @media(max-width:900px){#auth{grid-template-columns:1fr}#auth .au-hero{min-height:auto}#auth .au-frame{border-radius:20px}#auth .au-center{padding:18px 0 4px}#auth .au-center img{width:min(300px,70%)}#auth .au-sub,#auth .au-foot,#auth .au-bub{display:none}#auth .au-side2{min-height:auto;padding-top:20px}}
 @media(max-width:480px){#auth .au-two{grid-template-columns:1fr}#auth .au-brand b{font-size:18px}#auth .au-badge{width:50px;height:50px}#auth .au-badge img{width:42px}}
 </style>
 <style>
+
+/* ===== Amanah app — emerald theme (matches northworld.co.ke) ===== */
+:root{--bg:#F4FBF7;--ink:#0B2B22;--muted:#4D6B60;--line:#D6EFE4;--navy:#065F46;--navy2:#047857;--brand:#047857;--brand2:#059669;--brandSoft:#D1FAE5;--accent:#D97706;--accentSoft:#FEF3C7;--green:#059669;--greenSoft:#D1FAE5;--r:14px;--sh:0 1px 2px rgba(4,120,87,.05),0 6px 18px rgba(4,120,87,.06)}
+body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:
+ radial-gradient(circle at 100% 0,rgba(167,243,208,.35) 0,transparent 30%),#F4FBF7}
+.side{background:linear-gradient(180deg,#FFFFFF 0%,#F0FDF7 100%);color:#1F3D33;border-right:1px solid #D6EFE4;box-shadow:2px 0 18px rgba(4,120,87,.04)}
+.side::before{content:"";position:sticky;top:0;display:block;height:3px;flex:none;background:linear-gradient(90deg,#34D399,#059669 60%,#F5C76B);z-index:2}
+.logo{border-bottom:1px solid #D6EFE4;padding:14px 16px}
+.logo .wm b{color:#065F46}.logo .wm span{color:#059669}
+.rolebox{background:#ECFDF5;border:1px solid #CDEFDF}
+.rolebox label{color:#047857;font-weight:700}
+.rolebox select{background:#fff;color:#0B2B22;border:1px solid #A7F3D0}
+.side>a.small{color:#047857!important;font-weight:600}
+.nav .grp{color:#10B981;font-weight:700}
+.nav a{color:#1F3D33}
+.nav a:hover{background:#ECFDF5;color:#065F46}
+.nav a.on{background:linear-gradient(135deg,#10B981,#047857);color:#fff;box-shadow:0 6px 14px rgba(5,150,105,.25)}
+.nav a .cnt{background:#F59E0B}
+.nav a.on .cnt{background:rgba(255,255,255,.25)}
+.sidefoot{border-top:1px solid #D6EFE4;color:#4D6B60}
+.sidefoot b{color:#047857!important}.sidefoot span{color:#6B8F80!important}
+.whoami{background:#ECFDF5;border:1px solid #CDEFDF;color:#1F3D33}
+.whoami b{color:#065F46}.whoami span{color:#059669}
+.whoami button{border-color:#A7F3D0;color:#065F46;background:#fff}.whoami button:hover{background:#D1FAE5}
+.top{background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #D6EFE4}
+.top h1{color:#065F46;font-weight:800;letter-spacing:-.3px}
+.gsw input{background:#F4FBF7;border-color:#D6EFE4;border-radius:12px}
+.gsw input:focus{outline:3px solid rgba(16,185,129,.18);border-color:#10B981}
+.sel,.bell{border-color:#D6EFE4}
+.card{border-color:#D6EFE4}
+.card h3{color:#065F46}
+.kpi{border-top:3px solid #10B981}
+.kpi .v{color:#065F46}
+th{background:#F0FDF7;color:#047857}
+td{border-bottom-color:#E6F6EE}
+.btn{border-color:#D6EFE4;border-radius:10px}
+.btn:hover{background:#F0FDF7}
+.btn.p{background:linear-gradient(135deg,#10B981,#047857);border-color:#059669}
+.btn.p:hover{background:linear-gradient(135deg,#059669,#065F46)}
+.btn.o{background:#D97706;border-color:#D97706}
+.tabs button.on{color:#047857;border-color:#10B981}
+.chip.on{background:linear-gradient(135deg,#10B981,#047857);border-color:#059669}
+.hero{position:relative;overflow:hidden;color:#065F46;border:1px solid #CDEFDF;background:
+ radial-gradient(circle at 92% 10%,rgba(167,243,208,.9) 0,transparent 40%),
+ radial-gradient(circle at 0 100%,rgba(253,230,170,.45) 0,transparent 35%),
+ linear-gradient(120deg,#F0FDF7,#D8F7EA)}
+.hero::after{content:"";position:absolute;right:-20px;bottom:-40px;width:170px;height:170px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath d='M12 150Q40 60 140 14' stroke='%2310B981' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath transform='translate%2824.4 119.0%29 rotate%28-11%29' d='M0 0C10.2 -12.9 25.5 -12.9 34.0 0C25.5 12.9 10.2 12.9 0 0Z' fill='%23A7F3D0'/%3E%3Cpath transform='translate%2837.3 96.9%29 rotate%28-108%29' d='M0 0C9.3 -11.8 23.2 -11.8 31.0 0C23.2 11.8 9.3 11.8 0 0Z' fill='%236EE7B7'/%3E%3Cpath transform='translate%2853.0 76.5%29 rotate%283%29' d='M0 0C8.4 -10.6 21.0 -10.6 28.0 0C21.0 10.6 8.4 10.6 0 0Z' fill='%23A7F3D0'/%3E%3Cpath transform='translate%2871.5 57.8%29 rotate%28-94%29' d='M0 0C7.5 -9.5 18.8 -9.5 25.0 0C18.8 9.5 7.5 9.5 0 0Z' fill='%236EE7B7'/%3E%3Cpath transform='translate%2892.9 40.9%29 rotate%2817%29' d='M0 0C6.6 -8.4 16.5 -8.4 22.0 0C16.5 8.4 6.6 8.4 0 0Z' fill='%23A7F3D0'/%3E%3Cpath transform='translate%28117.0 25.7%29 rotate%28-81%29' d='M0 0C5.7 -7.2 14.2 -7.2 19.0 0C14.2 7.2 5.7 7.2 0 0Z' fill='%236EE7B7'/%3E%3Cpath transform='translate%28138.0 15.0%29 rotate%28-28%29' d='M0 0C6.0 -7.6 15.0 -7.6 20.0 0C15.0 7.6 6.0 7.6 0 0Z' fill='%236EE7B7'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.45;transform:rotate(200deg);pointer-events:none}
+.hero h2{color:#065F46;font-weight:800;letter-spacing:-.4px}
+.hero p{color:#46655A}
+.ticker{position:relative;z-index:1;background:rgba(255,255,255,.75);border:1px solid #A7F3D0;color:#1F3D33}
+.qa button{border-color:#D6EFE4}
+.qa button:hover{border-color:#10B981;box-shadow:0 10px 24px rgba(5,150,105,.12)}
+.qa .qi{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);box-shadow:inset 0 0 0 1px #A7F3D0}
+.mini div{background:#F0FDF7}
+.pt:hover{border-color:#10B981;box-shadow:0 0 0 2px #D1FAE5}
+.pay button.on{border-color:#10B981;background:#ECFDF5;color:#047857}
+.bar{background:#E3F8EE}.bar i{background:linear-gradient(90deg,#34D399,#059669)}
+.rc button:hover{border-color:#10B981;background:#F0FDF7}
+.fs{background:#ECFDF5}
+.modal{border-radius:18px;border-top:4px solid #10B981}
+.toast{background:#065F46}
+.mb{background:rgba(2,44,34,.45)}
 /* ===== Emerald sign-in (matches northworld.co.ke) ===== */
 #auth{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#F7FDFA;color:#0B2B22;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 #auth .au-hero{height:100%;min-height:0;padding:clamp(14px,2vw,24px);color:#065F46;background:
@@ -338,9 +400,9 @@ body.locked #auth{display:grid}
   <aside class="side" id="side">
     <div class="logo" id="logo"></div>
     <div class="rolebox"><label>Signed in as (role)</label><select id="role" onchange="setRole(this.value)"></select></div>
-    <a class="small" href="#" onclick="myProfile();return false" style="display:block;margin:0 14px 4px;color:#cdd8bf;text-decoration:none">👤 My profile</a>
+    <a class="small" href="#" onclick="myProfile();return false" style="display:block;margin:0 14px 4px;color:#047857;text-decoration:none">👤 My profile</a>
     <nav class="nav" id="nav"></nav>
-    <div class="sidefoot"><b style="color:#c2caac">Amanah</b> · built on trust<br>Northworld Supermarket, Kismayu Road, Garissa<br><span style="color:#7f9670">Prototype · demo data · KES</span></div>
+    <div class="sidefoot"><b style="color:#047857">Amanah</b> · built on trust<br>Northworld Supermarket, Kismayu Road, Garissa<br><span style="color:#6B8F80">Prototype · demo data · KES</span></div>
   </aside>
   <main class="main">
     <div class="top">
@@ -590,13 +652,13 @@ function todayT(b=S.branch){const s=salesIn(TODAY,TODAY,b);return s}
 function counts(){const t=S.audit.filter(a=>a.d===TODAY);return {edits:t.filter(a=>a.type==='edit').length,dels:t.filter(a=>a.type==='delete').length,stock:t.filter(a=>a.type==='stock').length,lastDel:t.find(a=>a.type==='delete')}}
 
 /* ================= shell ================= */
-function logoHTML(dark){return S.logo?`<img src="${S.logo===NW_LOGO&&!dark?NW_LOGO_DARK:S.logo}" alt="Northworld Supermarket logo">`:`<svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${dark?'#14320f':'#fff'}"/><path d="M11 30L20 10L29 30M14.6 23h10.8" stroke="${dark?'#fff':'#14320f'}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 5l2.2 4.4L29 8.3l-2.2 1.1z" fill="#7a8c4a"/></svg>`}
+function logoHTML(dark){return S.logo?`<img src="${S.logo===NW_LOGO?NW_LOGO_EM:S.logo}" alt="Northworld Supermarket logo">`:`<svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${dark?'#065F46':'#fff'}"/><path d="M11 30L20 10L29 30M14.6 23h10.8" stroke="${dark?'#fff':'#065F46'}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 5l2.2 4.4L29 8.3l-2.2 1.1z" fill="#6EE7B7"/></svg>`}
 function buildShell(){
  $('#logo').innerHTML=logoHTML()+(S.logo?'':'<div class="wm"><b>AMANAH</b><span>Northworld Supermarket</span></div>');
  $('#role').innerHTML=Object.keys(ROLES).map(r=>`<option ${r===S.role?'selected':''}>${r}</option>`).join('');
  $('#branch').innerHTML=['All',...BK].map(b=>`<option value="${b}" ${b===S.branch?'selected':''}>${b==='All'?'All branches':BR[b]}</option>`).join('');
  const online=S.sessions.filter(s=>s.status!=='Signed out').length+1;
- $('#nav').innerHTML=NAV.map(n=>n.length===1?`<div class="grp">${n[0]}</div>`:`<a class="${S.view===n[0]?'on':''} ${can(n[0])?'':'locked'}" onclick="go('${n[0]}')"><span class="i">${n[1]}</span>${n[2]}${n[0]==='live'?`<span class="cnt">${online}</span>`:''}${n[0]==='service'&&S.requests.filter(openRq).length?`<span class="cnt" style="background:#3a7d2a">${S.requests.filter(openRq).length}</span>`:''}${n[0]==='approvals'&&pendN()?`<span class="cnt" style="background:#c23a2b">${pendN()}</span>`:''}</a>`).join('');
+ $('#nav').innerHTML=NAV.map(n=>n.length===1?`<div class="grp">${n[0]}</div>`:`<a class="${S.view===n[0]?'on':''} ${can(n[0])?'':'locked'}" onclick="go('${n[0]}')"><span class="i">${n[1]}</span>${n[2]}${n[0]==='live'?`<span class="cnt">${online}</span>`:''}${n[0]==='service'&&S.requests.filter(openRq).length?`<span class="cnt" style="background:#059669">${S.requests.filter(openRq).length}</span>`:''}${n[0]==='approvals'&&pendN()?`<span class="cnt" style="background:#c23a2b">${pendN()}</span>`:''}</a>`).join('');
  updBell();
 }
 function setRole(r){S.role=r;log('Signed in',r,'-','-','login',{user:USERS[r],role:r,br:'B1'});const first=NAV.find(n=>n.length>1&&can(n[0]));S.view=can(S.view)?S.view:first[0];toast('Signed in as '+r+(ro()?' (view only)':''));render()}
@@ -674,7 +736,7 @@ V.dashboard=()=>{const t=todayT(),mtd=pl(dstr(mStart(0)),TODAY),se=stockExp(),fc
  <div class="grid g21 mt">
   <div class="card summary"><h3>📋 Executive summary <span class="r"><button class="btn sm speak" id="spk" onclick="speak()">🔊 Read for me</button><button class="btn sm" onclick="openRep('gen')">Full report</button><button class="btn sm" onclick="RF.period='mtd';pdfDl('rep','gen')">⬇ PDF</button><button class="btn sm wa" onclick="RF.period='mtd';waOpen('rep','gen')">💬</button></span></h3><div id="sumtxt">${summary().map(p=>`<p>${p}</p>`).join('')}</div></div>
   <div class="card"><h3>🔔 Needs attention</h3>
-   ${[['⛔','Not moving (30+ days)',nm.length,'b-r',"openRep('stock_nonmoving')"],['⚠','At or below minimum stock',low.length,'b-o',"openRep('stock_low')"],['⏳','Expiring within 7 days',ex.length,'b-a',"openRep('stock_expiry')"],['🗑','Deletions & voids today',c.dels,'b-r',"go('live')"],['✎','Edits today',c.edits,'b-b',"go('live')"],['📦','Purchasing issues (blocked, disputed, expired)',S.grns.filter(g=>g.match!=='Matched').length+S.pos.filter(p=>poSt(p)==='Expired').length,'b-o',"purTab='match';go('purchasing')"],['⏰','Staff late / not reported today',(S.attNotes||[]).filter(n=>n.date===TODAY&&n.kind!=='Left early').length,'b-r',"go('attendance')"],['🎧','Open customer requests',S.requests.filter(r=>openRq(r)&&inB(r.branch)).length+(S.requests.filter(overdue).length?' · '+S.requests.filter(overdue).length+' overdue':''),'b-b',"go('service')"],['⛟','Owed to suppliers',ks(S.suppliers.reduce((a,s)=>a+s.balance,0)),'b-n',"openRep('fin_supp')"]].map(x=>`<div class="alert" style="background:#f6f8f3;cursor:pointer" onclick="${x[4]}"><span>${x[0]}</span><span class="sp">${x[1]}</span><span class="badge ${x[3]}">${x[2]}</span></div>`).join('')}
+   ${[['⛔','Not moving (30+ days)',nm.length,'b-r',"openRep('stock_nonmoving')"],['⚠','At or below minimum stock',low.length,'b-o',"openRep('stock_low')"],['⏳','Expiring within 7 days',ex.length,'b-a',"openRep('stock_expiry')"],['🗑','Deletions & voids today',c.dels,'b-r',"go('live')"],['✎','Edits today',c.edits,'b-b',"go('live')"],['📦','Purchasing issues (blocked, disputed, expired)',S.grns.filter(g=>g.match!=='Matched').length+S.pos.filter(p=>poSt(p)==='Expired').length,'b-o',"purTab='match';go('purchasing')"],['⏰','Staff late / not reported today',(S.attNotes||[]).filter(n=>n.date===TODAY&&n.kind!=='Left early').length,'b-r',"go('attendance')"],['🎧','Open customer requests',S.requests.filter(r=>openRq(r)&&inB(r.branch)).length+(S.requests.filter(overdue).length?' · '+S.requests.filter(overdue).length+' overdue':''),'b-b',"go('service')"],['⛟','Owed to suppliers',ks(S.suppliers.reduce((a,s)=>a+s.balance,0)),'b-n',"openRep('fin_supp')"]].map(x=>`<div class="alert" style="background:#F0FDF7;cursor:pointer" onclick="${x[4]}"><span>${x[0]}</span><span class="sp">${x[1]}</span><span class="badge ${x[3]}">${x[2]}</span></div>`).join('')}
   </div>
  </div>
  ${attDashCard()}
@@ -704,11 +766,11 @@ V.dashboard=()=>{const t=todayT(),mtd=pl(dstr(mStart(0)),TODAY),se=stockExp(),fc
  </div>`};
 A.dashboard=()=>{if(!hasChart())return;
  const days=[];for(let i=29;i>=0;i--)days.push(addD(-i));const dd=days.map(d=>salesIn(d,d));
- charts.push(new Chart($('#c1'),{type:'line',data:{labels:days.map(d=>d.slice(8)+'/'+d.slice(5,7)),datasets:[{label:'Sales',data:dd.map(x=>x.rev),borderColor:'#3a7d2a',backgroundColor:'rgba(58,125,42,.08)',fill:true,tension:.3,pointRadius:0,borderWidth:2},{label:'Gross profit',data:dd.map(x=>x.gp),borderColor:'#7a8c4a',tension:.3,pointRadius:0,borderWidth:2}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1000)+'k'}},x:{grid:{display:false}}}}}));
+ charts.push(new Chart($('#c1'),{type:'line',data:{labels:days.map(d=>d.slice(8)+'/'+d.slice(5,7)),datasets:[{label:'Sales',data:dd.map(x=>x.rev),borderColor:'#059669',backgroundColor:'rgba(5,150,105,.08)',fill:true,tension:.3,pointRadius:0,borderWidth:2},{label:'Gross profit',data:dd.map(x=>x.gp),borderColor:'#6EE7B7',tension:.3,pointRadius:0,borderWidth:2}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1000)+'k'}},x:{grid:{display:false}}}}}));
  const s=salesIn(addD(-29),TODAY);
- charts.push(new Chart($('#c2'),{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(d=>s.byDept[d]),backgroundColor:'#3a7d2a',borderRadius:5}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}},y:{grid:{display:false}}}}}));
+ charts.push(new Chart($('#c2'),{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(d=>s.byDept[d]),backgroundColor:'#059669',borderRadius:5}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}},y:{grid:{display:false}}}}}));
 };
-function tickerHTML(){const a=S.activity[0];return `<span class="dot"></span><b>LIVE</b> · ${S.sessions.filter(s=>s.status!=='Signed out').length+1} users online<br><span style="color:#dbe4cf">${a?`${esc(a.user)} — ${esc(a.text)}${a.amt?' · '+ks(a.amt):''} <span style="opacity:.6">${a.t}</span>`:'Waiting for activity…'}</span>`}
+function tickerHTML(){const a=S.activity[0];return `<span class="dot"></span><b>LIVE</b> · ${S.sessions.filter(s=>s.status!=='Signed out').length+1} users online<br><span style="color:#46655A">${a?`${esc(a.user)} — ${esc(a.text)}${a.amt?' · '+ks(a.amt):''} <span style="opacity:.6">${a.t}</span>`:'Waiting for activity…'}</span>`}
 function summary(){const b=S.branch,t=todayT(),base=salesIn(addD(-30),addD(-1));const avg=base.rev/30;const hour=Math.max(1,Math.min(14,new Date().getHours()-7));
  const fc=forecast(0,fcG),se=stockExp(),nm=nonMoving(),low=lowList(),ex=expiring(7),c=counts(),owed=S.suppliers.reduce((a,s)=>a+s.balance,0);
  const topD=Object.entries(base.byDept).sort((a,b)=>b[1]-a[1])[0];const online=S.sessions.filter(s=>s.status!=='Signed out').length+1;
@@ -741,12 +803,12 @@ function liveKpis(){const c=counts();const hr=new Date().getHours();const hs=okS
  return kpi('Users online',S.sessions.filter(s=>s.status!=='Signed out').length+1,S.sessions.filter(s=>s.status==='Idle').length+' idle')+kpi('Sales this hour',ks(hs.reduce((a,s)=>a+s.total,0)),hs.length+' transactions','g')+kpi('Edits today',c.edits,'Prices, products, settings','o')+kpi('Deletions & voids today',c.dels,c.lastDel?'Last: '+c.lastDel.user+' at '+c.lastDel.t.slice(0,5):'None','rd')}
 function sessHTML(){const me={user:user()+' (you)',role:S.role,br:S.branch==='All'?'B1':S.branch,dev:'This device',ip:'—',login:'—',screen:(NAV.find(n=>n[0]===S.view)||[])[2]||'',last:nowT(),status:'Active',lastAct:'Viewing '+((NAV.find(n=>n[0]===S.view)||[])[2]||'')};
  return `<table><tr><th>User</th><th>Role</th><th>Branch</th><th>Device</th><th>Signed in</th><th>Current screen</th><th>Last action</th><th>Status</th><th></th></tr>${[me,...S.sessions].map(s=>`<tr style="${s.status==='Signed out'?'opacity:.45':''}"><td><b>${esc(s.user)}</b></td><td class="small">${s.role}</td><td>${BR[s.br]}</td><td class="small">${s.dev}<br><span class="muted">${s.ip}</span></td><td>${s.login}</td><td>${s.screen}</td><td class="small">${esc(s.lastAct)}<br><span class="muted">${s.last}</span></td><td style="white-space:nowrap"><span class="st" style="background:${s.status==='Active'?'#22c55e':s.status==='Idle'?'#f59e0b':'#9ca3af'}"></span>${s.status}</td><td>${s.id&&s.status!=='Signed out'&&S.role==='Super Admin'?`<button class="btn sm d" onclick="forceOut('${s.id}')">Sign out</button>`:''}</td></tr>`).join('')}</table>`}
-const ACT={sale:['🛒','var(--greenSoft)'],edit:['✎','var(--brandSoft)'],delete:['🗑','var(--redSoft)'],stock:['📦','var(--amberSoft)'],finance:['💸','var(--accentSoft)'],login:['🔑','#eef1ea']};
+const ACT={sale:['🛒','var(--greenSoft)'],edit:['✎','var(--brandSoft)'],delete:['🗑','var(--redSoft)'],stock:['📦','var(--amberSoft)'],finance:['💸','var(--accentSoft)'],login:['🔑','#E6F6EE']};
 function feedHTML(){const F=S.activity.filter(a=>(S.feedF==='all'||a.type===S.feedF)&&inB(a.br)).slice(0,60);
  const h=F.map(a=>`<div class="fi ${a.fresh?'new':''}"><div class="ic" style="background:${(ACT[a.type]||ACT.login)[1]}">${(ACT[a.type]||ACT.login)[0]}</div><div><b>${esc(a.user)}</b> <span class="small muted">${a.role} · ${BR[a.br]||''}</span><div class="${a.type==='delete'?'dn':''}">${esc(a.text)}${a.amt?' · <b>'+ks(a.amt)+'</b>':''}</div></div><div class="tm">${a.t}</div></div>`).join('')||'<p class="muted">No activity in this filter yet.</p>';
  S.activity.forEach(a=>a.fresh=0);return h}
 function sensHTML(){const L=S.audit.filter(a=>a.d===TODAY&&(a.type==='delete'||a.type==='edit')&&inB(a.br));
- return L.map(a=>`<div style="padding:8px 0;border-bottom:1px solid #eef1ea"><div class="row" style="gap:6px"><span class="badge ${a.type==='delete'?'b-r':'b-b'}">${a.type==='delete'?'DELETE':'EDIT'}</span><b class="small">${esc(a.action)}</b><span class="sp"></span><span class="small muted">${a.t.slice(0,5)}</span></div><div class="small" style="margin-top:3px">${esc(a.record)} — <span class="muted">${esc(a.old)}</span> → ${esc(a.nw)}</div><div class="small muted">by ${esc(a.user)} (${a.role})</div></div>`).join('')||'<p class="muted">No edits or deletions yet today.</p>'}
+ return L.map(a=>`<div style="padding:8px 0;border-bottom:1px solid #E6F6EE"><div class="row" style="gap:6px"><span class="badge ${a.type==='delete'?'b-r':'b-b'}">${a.type==='delete'?'DELETE':'EDIT'}</span><b class="small">${esc(a.action)}</b><span class="sp"></span><span class="small muted">${a.t.slice(0,5)}</span></div><div class="small" style="margin-top:3px">${esc(a.record)} — <span class="muted">${esc(a.old)}</span> → ${esc(a.nw)}</div><div class="small muted">by ${esc(a.user)} (${a.role})</div></div>`).join('')||'<p class="muted">No edits or deletions yet today.</p>'}
 function forceOut(sid){const s=S.sessions.find(x=>x.id===sid);s.status='Signed out';log('Forced sign-out',s.user+' · '+s.dev,'Active','Signed out','login');toast(s.user+' signed out');render()}
 function updLive(){if($('#feed'))$('#feed').innerHTML=feedHTML();if($('#sess'))$('#sess').innerHTML=sessHTML();if($('#sens'))$('#sens').innerHTML=sensHTML();if($('#lkp'))$('#lkp').innerHTML=liveKpis();if($('#onc'))$('#onc').textContent=(S.sessions.filter(s=>s.status!=='Signed out').length+1)+' online'}
 function updDash(){if($('#ticker'))$('#ticker').innerHTML=tickerHTML();const t=todayT(),mtd=pl(dstr(mStart(0)),TODAY);const set=(k,v,s)=>{if($('#k_'+k)){$('#k_'+k).textContent=v;$('#ks_'+k).textContent=s}};
@@ -925,7 +987,7 @@ let purTab='lpo';
 V.purchasing=()=>{const P=S.pos;const op=P.filter(p=>['Requested','Approved','In transit','Partially received'].includes(poSt(p)));const tr=P.filter(p=>p.status==='In transit');const aw=S.grns.filter(g=>g.match==='Awaiting invoice'),dis=S.grns.filter(g=>g.match==='Disputed');let body='';
  const T=[['lpo','LPOs'],['receiving','Receiving (GRN)'],['transit','Collections in transit'],['match','Invoice matching'],['returns','Returns & debit notes'],['score','Supplier scorecard'],['policy','Receiving policy']];
  const PA=S.pos.filter(p=>poSt(p)==='Requested');
- if(purTab==='lpo')body=`${PA.length?`<div class="card" style="box-shadow:none;border-color:#d3dabd;background:#f8faf3;margin-bottom:14px"><h3>⏳ LPOs awaiting approval <span class="badge b-a">${PA.length}</span><span class="r small muted">${MGR()?'Approve or reject — you cannot decide LPOs you raised':'General Manager or main admin decides'}</span></h3>
+ if(purTab==='lpo')body=`${PA.length?`<div class="card" style="box-shadow:none;border-color:#A7F3D0;background:#F0FDF7;margin-bottom:14px"><h3>⏳ LPOs awaiting approval <span class="badge b-a">${PA.length}</span><span class="r small muted">${MGR()?'Approve or reject — you cannot decide LPOs you raised':'General Manager or main admin decides'}</span></h3>
   ${PA.map(po=>{const a=S.approvals.find(x=>x.ref===po.id&&x.status==='Pending');const s=sup(po.supplier);return `<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px"><div class="row"><a href="#" onclick="poView('${po.id}');return false"><b>${po.id}</b></a><b>${esc(s.name)}</b>${po.emergency?'<span class="badge b-r">⚡ Emergency</span>':''}<span class="badge ${po.fulfil==='Collect'?'b-o':'b-b'}">${po.fulfil==='Collect'?'🚚 We collect':'📦 Supplier delivers'}</span><span class="sp"></span><b>${ks(po.total)}</b></div>
   <div class="small" style="margin:6px 0">${po.items.map(i=>`${i.qty}× ${esc(pname(i.pid))} @ ${kn(i.cost)}`).join(' · ')}</div>
   <div class="row small muted">Raised by <b>${esc(po.by)}</b> · ${po.date} · expected ${po.expected} · ${BR[po.branch]}${po.note?' · “'+esc(po.note)+'”':''}${po.emergency&&po.total>EM_LIMIT?' · <b class="dn">above limit — Director must sign</b>':''}<span class="sp"></span>
@@ -934,7 +996,7 @@ V.purchasing=()=>{const P=S.pos;const op=P.filter(p=>['Requested','Approved','In
   ${P.map(po=>{const st=poSt(po);const q=po.items.reduce((a,i)=>a+i.qty,0),rc=po.items.reduce((a,i)=>a+i.rec,0);return `<tr><td style="white-space:nowrap"><a href="#" onclick="poView('${po.id}');return false"><b>${po.id}</b></a><br><span class="small muted">${po.date}</span></td><td>${esc(sup(po.supplier).name)}</td>
   <td><span class="badge ${po.fulfil==='Collect'?'b-o':'b-b'}">${po.fulfil==='Collect'?'🚚 We collect':'📦 Supplier delivers'}</span>${po.emergency?' <span class="badge b-r">⚡ Emergency</span>':''}</td><td class="small" style="white-space:nowrap">${po.expected}</td><td class="small ${st==='Expired'?'dn':''}" style="white-space:nowrap">${po.validTo||'—'}</td>
   <td style="min-width:90px"><div class="bar"><i style="width:${q?rc/q*100:0}%"></i></div><span class="small muted">${rc}/${q}</span></td><td class="num">${ks(po.total)}</td><td><span class="badge ${POC[st]}">${st}</span></td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${poActions(po)}</div></td></tr>`}).join('')}</table></div>
-  <div class="card mt" style="box-shadow:none;background:#fafbf8"><h3>Suggested reorders (below minimum at ${BR[posB()]})</h3><div class="tw"><table><tr><th>Product</th><th>Supplier</th><th>Usually</th><th class="num">On hand</th><th class="num">Suggested qty</th><th class="num">Cost</th></tr>${S.products.filter(p=>p.stock[posB()]<=minB(p,posB())).map(p=>`<tr><td>${esc(p.name)}</td><td>${sup(p.supplier).name}</td><td class="small">${sup(p.supplier).fulfil==='Collect'?'We collect':'Supplier delivers'}</td><td class="num dn">${p.stock[posB()]}</td><td class="num"><b>${maxB(p,posB())-p.stock[posB()]}</b></td><td class="num">${ks((maxB(p,posB())-p.stock[posB()])*p.cost)}</td></tr>`).join('')||'<tr><td colspan=6 class="muted">Nothing to reorder</td></tr>'}</table></div></div>`;
+  <div class="card mt" style="box-shadow:none;background:#F7FDFA"><h3>Suggested reorders (below minimum at ${BR[posB()]})</h3><div class="tw"><table><tr><th>Product</th><th>Supplier</th><th>Usually</th><th class="num">On hand</th><th class="num">Suggested qty</th><th class="num">Cost</th></tr>${S.products.filter(p=>p.stock[posB()]<=minB(p,posB())).map(p=>`<tr><td>${esc(p.name)}</td><td>${sup(p.supplier).name}</td><td class="small">${sup(p.supplier).fulfil==='Collect'?'We collect':'Supplier delivers'}</td><td class="num dn">${p.stock[posB()]}</td><td class="num"><b>${maxB(p,posB())-p.stock[posB()]}</b></td><td class="num">${ks((maxB(p,posB())-p.stock[posB()])*p.cost)}</td></tr>`).join('')||'<tr><td colspan=6 class="muted">Nothing to reorder</td></tr>'}</table></div></div>`;
  if(purTab==='receiving'){const ready=P.filter(p=>['Approved','In transit','Partially received'].includes(poSt(p))&&!(p.fulfil==='Collect'&&p.status==='Approved'));
   body=`<div class="row" style="margin-bottom:10px"><b>Ready to receive</b><span class="sp"></span>${ro()?'':'<button class="btn d" onclick="noLpo()">🚫 Delivery with no LPO</button>'}</div>
   <div class="tw"><table><tr><th>LPO</th><th>Supplier</th><th>Type</th><th>Expected</th><th>Outstanding items</th><th></th></tr>${ready.map(po=>`<tr><td><a href="#" onclick="poView('${po.id}');return false"><b>${po.id}</b></a></td><td>${esc(sup(po.supplier).name)}</td><td><span class="badge ${po.fulfil==='Collect'?'b-o':'b-b'}">${po.fulfil==='Collect'?'🚚 Collected by '+esc(po.driver):'📦 Supplier delivers'}</span></td><td class="small ${po.expected<TODAY?'dn':''}">${po.expected}</td><td class="small">${po.items.filter(i=>i.qty>i.rec).map(i=>(i.qty-i.rec)+'× '+esc(pname(i.pid))).join(', ')}</td><td>${ro()?'':`<button class="btn sm p" onclick="rcvForm('${po.id}')">Receive & count</button>`}</td></tr>`).join('')||'<tr><td colspan=6 class="muted">Nothing waiting to be received.</td></tr>'}</table></div>
@@ -970,8 +1032,8 @@ function poView(pid){const po=S.pos.find(x=>x.id===pid);if(!po)return;const s=su
  ${st==='Requested'?`<div class="alert" style="background:var(--amberSoft);color:var(--amber);margin-top:10px">⏳ Awaiting approval · raised by <b>${esc(po.by)}</b>${po.note?' · “'+esc(po.note)+'”':''}</div>`:''}
  ${st==='Rejected'?`<div class="alert" style="background:var(--redSoft);color:var(--red);margin-top:10px">✕ Rejected by <b>${esc(po.rejBy||'—')}</b> — ${esc(po.rejReason||'')}</div>`:''}
  ${po.approvedBy&&!['Requested','Rejected'].includes(st)?`<div class="small" style="margin-top:8px">✓ Approved by <b>${esc(po.approvedBy)}</b>${po.approvedOn?' on '+po.approvedOn:''}</div>`:''}
- <div class="small" style="background:#f6f8f3;border-radius:8px;padding:10px;margin-top:10px"><b>Conditions:</b> Deliveries must quote this LPO number on the delivery note and invoice. Goods not on this LPO, extra quantities, substitutes, damaged or short-dated goods will be refused. Northworld pays the prices on this LPO only. This LPO expires on the date shown.</div>
- ${sec('History')}${po.hist.map(h=>`<div class="small" style="padding:3px 0;border-bottom:1px solid #eef1ea"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
+ <div class="small" style="background:#F0FDF7;border-radius:8px;padding:10px;margin-top:10px"><b>Conditions:</b> Deliveries must quote this LPO number on the delivery note and invoice. Goods not on this LPO, extra quantities, substitutes, damaged or short-dated goods will be refused. Northworld pays the prices on this LPO only. This LPO expires on the date shown.</div>
+ ${sec('History')}${po.hist.map(h=>`<div class="small" style="padding:3px 0;border-bottom:1px solid #E6F6EE"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
  ${G.length?sec('Goods received')+G.map(g=>`<a href="#" onclick="grnView('${g.id}');return false">${g.id}</a> <span class="small muted">${g.date} · ${ks(g.value)}</span>`).join(' · '):''}
  <div class="row" style="margin-top:14px"><span class="sp"></span><div class="row" style="gap:6px">${poActions(po)}</div>${docBar('lpo',pid,!['Requested','Rejected'].includes(st))}<button class="btn" onclick="closeM()">Close</button></div>`,true)}
 function poForm(sid){const s0=sid||S.suppliers[0].id;openM(`<h2>New LPO</h2><div class="f2"><div class="fg"><label>Supplier</label><select class="in" id="po_s" onchange="poItems()">${S.suppliers.map(s=>`<option value="${s.id}" ${s.id===s0?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
@@ -1024,7 +1086,7 @@ function rcvForm(pid){const po=S.pos.find(x=>x.id===pid);const st=poSt(po);
  <div class="tw"><table id="rc_t"><tr><th>Item</th><th class="num">On LPO</th><th class="num">Still due</th><th class="num">Counted</th><th class="num">Rejected</th><th>Reason</th><th class="num">LPO price</th><th class="num">Invoice price</th><th class="num">Accepted</th><th>Check</th></tr>
  ${po.items.map((i,k)=>{const rem=i.qty-i.rec;if(rem<=0)return '';return `<tr data-k="${k}" data-rem="${rem}" data-lpo="${i.cost}"><td><b>${esc(pname(i.pid))}</b></td><td class="num">${i.qty}</td><td class="num"><b>${rem}</b></td><td><input class="in rc-d" type="number" min="0" value="${rem}" style="width:70px" oninput="rcCalc()"></td><td><input class="in rc-r" type="number" min="0" value="0" style="width:62px" oninput="rcCalc()"></td>
  <td><select class="in rc-re" style="width:auto">${REJ.map(r=>`<option>${r}</option>`).join('')}</select></td><td class="num">${kn(i.cost)}</td><td><input class="in rc-p" type="number" value="${i.cost}" style="width:80px" oninput="rcCalc()">${mgr?`<label class="small" style="display:block;white-space:nowrap"><input type="checkbox" class="rc-ok" onchange="rcCalc()"> accept new price</label>`:''}</td><td class="num rc-a"><b>0</b></td><td class="small rc-m"></td></tr>`}).join('')}</table></div>
- <div class="card" style="box-shadow:none;background:#fafbf8;margin-top:10px"><div class="row"><b>Items delivered that are NOT on the LPO</b><span class="small muted">(substitutes or extras — held on the vehicle until a manager approves)</span></div><div id="rc_x" class="small" style="margin:6px 0"></div>
+ <div class="card" style="box-shadow:none;background:#F7FDFA;margin-top:10px"><div class="row"><b>Items delivered that are NOT on the LPO</b><span class="small muted">(substitutes or extras — held on the vehicle until a manager approves)</span></div><div id="rc_x" class="small" style="margin:6px 0"></div>
  <div class="row"><select class="in" id="rx_p" style="max-width:280px">${S.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><input class="in" type="number" id="rx_q" style="width:80px" placeholder="Qty"><input class="in" id="rx_n" style="max-width:240px" placeholder="Why keep it?"><button class="btn sm" onclick="rxAdd()">+ Add</button></div></div>
  <div id="rc_sum" style="margin-top:12px"></div>
  <div class="row" style="margin-top:12px"><span class="small muted">Received by <b>${esc(user())}</b> · ${TODAY}</span><span class="sp"></span><button class="btn" onclick="closeM()">Cancel</button><button class="btn p" onclick="rcvPost('${pid}')">Post GRN</button></div>`,true);rcCalc()}
@@ -1062,7 +1124,7 @@ function grnView(gid){const g=S.grns.find(x=>x.id===gid);if(!g)return;const s=su
  openM(`<div class="rhead">${logoHTML(true)}<div><div class="t">GOODS RECEIVED NOTE</div><div class="small muted">NORTHWORLD SUPERMARKET · ${BR[g.branch]}</div></div><div class="sp"></div><div style="text-align:right"><b style="font-size:16px">${g.id}</b><br><span class="badge ${g.match==='Matched'?'b-g':g.match==='Disputed'?'b-r':'b-a'}">${g.match}</span></div></div>
  <div class="f2"><table>${kv('Supplier','<b>'+esc(s.name)+'</b>')}${kv('LPO',g.po+(g.emergency?' ⚡':''))}${kv('Arrangement',g.fulfil==='Collect'?'🚚 Collected':'📦 Delivered')}</table><table>${kv('Date',g.date+(g.onTime?' · on time':' · <span class="dn">late</span>'))}${kv('Delivery note',esc(g.dn))}${kv('Driver',esc(g.drv||'—'))}${kv('Invoice',esc(g.inv||'—')+(g.invAmt?' · '+ks(g.invAmt):''))}</table></div>
  <div class="tw" style="margin-top:10px"><table><tr><th>Item</th><th class="num">Ordered</th><th class="num">Delivered</th><th class="num">Accepted</th><th class="num">Rejected</th><th>Reason</th><th class="num">Price paid</th><th class="num">Value</th></tr>${g.lines.map(l=>`<tr><td>${esc(l.name)}</td><td class="num">${l.ordered}</td><td class="num">${l.delivered}</td><td class="num"><b>${l.accepted}</b></td><td class="num ${l.rejected?'dn':''}">${l.rejected}</td><td class="small">${esc(l.reason||'')}</td><td class="num">${kn(l.ok?l.invP:l.lpo)}${l.invP>l.lpo&&!l.ok?' <span class="small muted">(billed '+kn(l.invP)+')</span>':''}</td><td class="num">${kn(l.accepted*(l.ok?l.invP:l.lpo))}</td></tr>`).join('')}<tfoot><tr><td colspan=7>Accepted value</td><td class="num">${kn(g.value)}</td></tr></tfoot></table></div>
- ${g.extra.length?sec('Items not on the LPO')+g.extra.map(x=>`<div class="alert" style="background:#f6f8f3"><b>${x.qty}× ${esc(x.name)}</b><span class="sp small muted">${esc(x.note)}</span><span class="badge ${x.status==='Approved'?'b-g':x.status.startsWith('Held')?'b-a':'b-r'}">${x.status}</span></div>`).join(''):''}
+ ${g.extra.length?sec('Items not on the LPO')+g.extra.map(x=>`<div class="alert" style="background:#F0FDF7"><b>${x.qty}× ${esc(x.name)}</b><span class="sp small muted">${esc(x.note)}</span><span class="badge ${x.status==='Approved'?'b-g':x.status.startsWith('Held')?'b-a':'b-r'}">${x.status}</span></div>`).join(''):''}
  ${g.transport?`<div class="small">Transport & loading: <b>${ks(g.transport)}</b> · landed cost ${ks(g.value+g.transport)}</div>`:''}${g.diff?`<div class="alert" style="background:var(--redSoft);color:var(--red)">Invoice exceeds accepted goods by ${ks(g.diff)} — debit note raised, only ${ks(g.value)} added to payables.</div>`:''}
  ${g.grtn?`<div class="small" style="margin-top:6px">Return note: <a href="#" onclick="grtnView('${g.grtn}');return false">${g.grtn}</a></div>`:''}<div class="row small muted" style="margin-top:14px">Received and counted by <b>${esc(g.by)}</b><span class="sp"></span>${g.match==='Awaiting invoice'&&!ro()?`<button class="btn sm p" onclick="invForm('${g.id}')">Enter invoice</button>`:''}${docBar('grn',gid)}<button class="btn" onclick="closeM()">Close</button></div>`,true)}
 function grtnView(rid){const r=S.grtns.find(x=>x.id===rid);const s=sup(r.supplier);openM(`<div class="rhead">${logoHTML(true)}<div><div class="t">GOODS RETURN NOTE</div><div class="small muted">NORTHWORLD SUPERMARKET · Garissa</div></div><div class="sp"></div><b>${r.id}</b></div>
@@ -1083,8 +1145,8 @@ function policyHTML(){const P=[
  ['Separate duties','The person who requests, approves, receives and pays must be different people. The system blocks self-approval and driver self-receiving.'],
  ['Review monthly','Management reviews the supplier scorecard, emergency LPOs, refusals and disputes every month.']];
  return `<div class="grid k2"><div>${P.map((p,i)=>`<div style="display:flex;gap:10px;margin-bottom:12px"><span class="badge b-b" style="height:fit-content">${i+1}</span><div><b>${p[0]}</b><div class="small muted">${p[1]}</div></div></div>`).join('')}</div>
- <div><div class="card" style="box-shadow:none;background:#fafbf8"><h3>Who does what</h3><table>${[['Raise LPO','Storekeeper / General Manager'],['Approve LPO','General Manager or main admin — never the requester'],['Raise emergency LPO','General Manager only'],['Approve emergency LPO','Main admin only'],['Collect goods','Driver (recorded on the LPO)'],['Count & receive (GRN)','Storekeeper — never the driver'],['Approve substitutes / extras','General Manager or main admin'],['Enter & match invoice','Accountant'],['Approve payment / cheque','Main admin'],['Pay supplier','Accountant']].map(r=>kv(r[0],r[1])).join('')}</table></div>
- <div class="card mt" style="box-shadow:none;background:#fafbf8"><h3>At the receiving bay</h3><div class="small">✔ Receiving hours: 7:00–15:00 (not during Jumu'ah)<br>✔ CCTV covers the receiving bay<br>✔ Keep the supplier's signed delivery note and invoice with every GRN<br>✔ Check expiry dates on every carton of food<br>✔ Weighed goods (meat, produce) are weighed on the store scale</div></div></div></div>`}
+ <div><div class="card" style="box-shadow:none;background:#F7FDFA"><h3>Who does what</h3><table>${[['Raise LPO','Storekeeper / General Manager'],['Approve LPO','General Manager or main admin — never the requester'],['Raise emergency LPO','General Manager only'],['Approve emergency LPO','Main admin only'],['Collect goods','Driver (recorded on the LPO)'],['Count & receive (GRN)','Storekeeper — never the driver'],['Approve substitutes / extras','General Manager or main admin'],['Enter & match invoice','Accountant'],['Approve payment / cheque','Main admin'],['Pay supplier','Accountant']].map(r=>kv(r[0],r[1])).join('')}</table></div>
+ <div class="card mt" style="box-shadow:none;background:#F7FDFA"><h3>At the receiving bay</h3><div class="small">✔ Receiving hours: 7:00–15:00 (not during Jumu'ah)<br>✔ CCTV covers the receiving bay<br>✔ Keep the supplier's signed delivery note and invoice with every GRN<br>✔ Check expiry dates on every carton of food<br>✔ Weighed goods (meat, produce) are weighed on the store scale</div></div></div></div>`}
 
 function payForm(sid){const s=sup(sid);openM(`<h2>Pay ${s.name}</h2><p>Outstanding: <b>${ks(s.balance)}</b></p><div class="f2"><div class="fg"><label>Amount</label><input class="in" type="number" id="pa" value="${s.balance}"></div><div class="fg"><label>Method</label><select class="in" id="pm"><option>Bank</option><option>M-Pesa</option><option>Cash</option><option>Cheque</option></select></div></div>
  <div class="row"><span class="sp"></span><button class="btn" onclick="closeM()">Cancel</button><button class="btn p" onclick="pay('${sid}')">Record payment</button></div>`)}
@@ -1181,7 +1243,7 @@ function reject(aid){const why=$('#rj').value.trim();if(!why){toast('Give a reas
 /* ================= SUPPLIERS ================= */
 V.suppliers=()=>{const tot=S.suppliers.reduce((a,s)=>a+s.balance,0);const canPay=!ro()&&['Super Admin','Accountant','Owner/Director'].includes(S.role);const P=S.approvals.filter(a=>a.status==='Pending'&&a.type.startsWith('supplier'));
  return `${roNote()}<div class="grid k4">${kpi('Active suppliers',S.suppliers.length)}${kpi('Total owed to suppliers',ks(tot),'','rd')}${kpi('Paid recently',ks(S.payments.reduce((a,p)=>a+p.amount,0)),'','g')}${kpi('Awaiting approval',P.length,'Supplier add / remove','o')}</div>
- ${P.length?`<div class="card mt" style="border-color:#d3dabd;background:#f8faf3"><h3>⏳ Supplier requests awaiting main admin <span class="r"><button class="btn sm" onclick="go('approvals')">Open approvals</button></span></h3>${P.map(a=>`<div class="alert" style="background:#fff"><span class="badge ${a.type==='supplier_add'?'b-b':'b-r'}">${a.type==='supplier_add'?'ADD':'REMOVE'}</span><b>${esc(a.type==='supplier_add'?a.data.name:sup(a.ref).name)}</b><span class="sp small muted">by ${esc(a.by)} · ${a.d}</span>${isAdmin()?`<button class="btn sm d" onclick="rejectAsk('${a.id}')">Reject</button><button class="btn sm p" onclick="approve('${a.id}')">Approve</button>`:''}</div>`).join('')}</div>`:''}
+ ${P.length?`<div class="card mt" style="border-color:#A7F3D0;background:#F0FDF7"><h3>⏳ Supplier requests awaiting main admin <span class="r"><button class="btn sm" onclick="go('approvals')">Open approvals</button></span></h3>${P.map(a=>`<div class="alert" style="background:#fff"><span class="badge ${a.type==='supplier_add'?'b-b':'b-r'}">${a.type==='supplier_add'?'ADD':'REMOVE'}</span><b>${esc(a.type==='supplier_add'?a.data.name:sup(a.ref).name)}</b><span class="sp small muted">by ${esc(a.by)} · ${a.d}</span>${isAdmin()?`<button class="btn sm d" onclick="rejectAsk('${a.id}')">Reject</button><button class="btn sm p" onclick="approve('${a.id}')">Approve</button>`:''}</div>`).join('')}</div>`:''}
  <div class="card mt"><h3>Suppliers — tap a name for full details <span class="r">${ro()?'':'<button class="btn p sm" onclick="supForm()">+ Add supplier</button>'}</span></h3><div class="tw"><table><tr><th>Supplier</th><th>Category</th><th>Contact</th><th>WhatsApp</th><th>Terms</th><th>Rating</th><th class="num">Outstanding</th><th></th></tr>
  ${S.suppliers.map(s=>{const pr=P.find(a=>a.type==='supplier_remove'&&a.ref===s.id);return `<tr><td><a href="#" onclick="supView('${s.id}');return false"><b>${esc(s.name)}</b></a>${pr?' <span class="badge b-r">removal pending</span>':''}</td><td class="small">${esc(s.category)}</td><td class="small">${esc(s.person)}<br><span class="muted">${esc(s.contact)}</span></td><td style="white-space:nowrap">${s.whatsapp?`<a href="#" onclick="waOpen('sup','${s.id}');return false" style="color:#128C7E;font-weight:600">💬 ${esc(s.whatsapp)}</a>`:'<span class="muted small">—</span>'}${!ro()&&MGR()?` <a href="#" class="small" onclick="supWa('${s.id}');return false">✎</a>`:''}</td><td>${s.terms} days</td><td style="color:#f59e0b;white-space:nowrap">${'★'.repeat(Math.round(s.rating))}<span style="color:#d1d5db">${'★'.repeat(5-Math.round(s.rating))}</span></td><td class="num"><b>${ks(s.balance)}</b></td>
  <td><div class="row" style="gap:4px;flex-wrap:nowrap;flex-wrap:nowrap">${canPay?`<button class="btn sm p" onclick="payForm('${s.id}')">Pay</button>`:''}${ro()||pr?'':`<button class="btn sm d" onclick="supRemove('${s.id}')">Remove</button>`}</div></td></tr>`}).join('')}</table></div>
@@ -1241,14 +1303,14 @@ function chqStep(cid,st){const c=S.cheques.find(x=>x.id===cid);c.status=st;c.his
  log('Cheque '+st.toLowerCase(),c.id+' · '+c.payee,'',ks(c.amount),'finance');toast('Cheque '+st.toLowerCase());render()}
 function chqView(cid){const c=S.cheques.find(x=>x.id===cid);openM(`<h2>${c.id}</h2><div class="row" style="margin-bottom:8px"><span class="badge ${CHQC[c.status]}">${c.status}</span><b>${ks(c.amount)}</b></div>
  <table>${kv('Payee',esc(c.payee)+(c.supplier?' (supplier)':''))}${kv('Purpose',esc(c.purpose))}${kv('Pay from',bankN(c.acc))}${kv('Due date',c.due)}${kv('Requested by',esc(c.by)+' · '+c.date)}${kv('Cheque number',c.chequeNo||'—')}${kv('Signed by',c.signedBy||'—')}</table>
- ${sec('Signed copy')}${c.file?(c.file.type.startsWith('image')?`<img src="${c.file.data}" style="max-width:100%;border-radius:8px;border:1px solid var(--line)">`:`<div class="alert" style="background:#f6f8f3">📄 ${esc(c.file.name)} (PDF on file)</div>`):'<p class="small muted">Not uploaded yet.</p>'}
- ${sec('History')}${c.hist.map(h=>`<div class="small" style="padding:4px 0;border-bottom:1px solid #eef1ea"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
+ ${sec('Signed copy')}${c.file?(c.file.type.startsWith('image')?`<img src="${c.file.data}" style="max-width:100%;border-radius:8px;border:1px solid var(--line)">`:`<div class="alert" style="background:#F0FDF7">📄 ${esc(c.file.name)} (PDF on file)</div>`):'<p class="small muted">Not uploaded yet.</p>'}
+ ${sec('History')}${c.hist.map(h=>`<div class="small" style="padding:4px 0;border-bottom:1px solid #E6F6EE"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
  <div class="row" style="margin-top:14px"><span class="sp"></span>${docBar('chq',cid,!['Pending approval','Rejected'].includes(c.status))}<button class="btn" onclick="closeM()">Close</button></div>`)}
 
 /* ================= BANK ACCOUNTS ================= */
 let bankTab='accounts';
 V.banks=()=>{const canB=!ro()&&['Super Admin','Accountant'].includes(S.role);let body='';
- if(bankTab==='accounts')body=`<div class="grid k2">${S.banks.map(b=>`<div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:linear-gradient(135deg,#fff,#f6f9f2)"><div class="row"><b>🏦 ${esc(b.bank)}</b><span class="sp"></span><span class="badge b-n">${esc(b.type)}</span></div>
+ if(bankTab==='accounts')body=`<div class="grid k2">${S.banks.map(b=>`<div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:linear-gradient(135deg,#fff,#F0FDF7)"><div class="row"><b>🏦 ${esc(b.bank)}</b><span class="sp"></span><span class="badge b-n">${esc(b.type)}</span></div>
   <div class="small muted" style="margin:4px 0">${esc(b.name)} · ${esc(b.branch)} · ${esc(mask(b.acc))}</div><div style="font-size:22px;font-weight:800;margin:8px 0">${ks(b.bal)}</div><div class="small muted">${esc(b.use)}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" onclick="bankView('${b.id}')">Details</button>${canB?`<button class="btn sm" onclick="depForm('${b.id}')">+ Deposit / transfer</button>`:''}</div></div>`).join('')}</div>`;
  if(bankTab==='tx')body=`<div class="tw"><table><tr><th>Date</th><th>Account</th><th>Description</th><th>Reference</th><th>By</th><th class="num">Amount</th></tr>${S.banktx.map(t=>`<tr><td>${t.d}</td><td class="small">${bankN(t.acc)}</td><td>${esc(t.desc)}</td><td class="small">${esc(t.ref)}</td><td class="small">${esc(t.by)}</td><td class="num ${t.amt<0?'dn':'up'}"><b>${t.amt<0?'−':'+'}${ks(Math.abs(t.amt)).slice(4)}</b></td></tr>`).join('')}</table></div>`;
@@ -1257,7 +1319,7 @@ V.banks=()=>{const canB=!ro()&&['Super Admin','Accountant'].includes(S.role);let
  return `${roNote()}<div class="grid k4">${kpi('Total in bank & M-Pesa',ks(S.banks.reduce((a,b)=>a+b.bal,0)),S.banks.length+' accounts','g')}${kpi('Cheques not yet cleared',ks(S.cheques.filter(c=>['Signed','Issued'].includes(c.status)).reduce((a,c)=>a+c.amount,0)),'Will reduce balances','rd')}${kpi('Next payroll (net)',ks(S.employees.reduce((a,e)=>a+calcPay(e).net,0)),'From '+bankN('BK3'),'o')}${kpi('Owed to suppliers',ks(S.suppliers.reduce((a,s)=>a+s.balance,0)))}</div>
  <div class="card mt"><h3>Bank accounts <span class="r">${canB?'<button class="btn p sm" onclick="bankForm()">+ Add account</button>':''}</span></h3><div class="tabs">${[['accounts','Company accounts'],['tx','Transactions'],['staff','Staff bank details'],['supp','Supplier bank details']].map(([k,l])=>`<button class="${bankTab===k?'on':''}" onclick="bankTab='${k}';render()">${l}</button>`).join('')}</div>${body}</div>`};
 function bankView(bid){const b=S.banks.find(x=>x.id===bid);const T=S.banktx.filter(t=>t.acc===bid);openM(`<h2>${esc(b.bank)}</h2><table>${kv('Account name',esc(b.name))}${kv('Account number',esc(b.acc))}${kv('Branch',esc(b.branch))}${kv('Type',esc(b.type))}${kv('Used for',esc(b.use))}${kv('Balance','<b>'+ks(b.bal)+'</b>')}</table>
- ${sec('Recent transactions')}${T.map(t=>`<div class="row small" style="padding:5px 0;border-bottom:1px solid #eef1ea"><span class="muted">${t.d}</span><span class="sp">${esc(t.desc)}</span><b class="${t.amt<0?'dn':'up'}">${t.amt<0?'−':'+'}${kn(Math.abs(t.amt))}</b></div>`).join('')||'<p class="small muted">None</p>'}<div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" onclick="closeM()">Close</button></div>`)}
+ ${sec('Recent transactions')}${T.map(t=>`<div class="row small" style="padding:5px 0;border-bottom:1px solid #E6F6EE"><span class="muted">${t.d}</span><span class="sp">${esc(t.desc)}</span><b class="${t.amt<0?'dn':'up'}">${t.amt<0?'−':'+'}${kn(Math.abs(t.amt))}</b></div>`).join('')||'<p class="small muted">None</p>'}<div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" onclick="closeM()">Close</button></div>`)}
 function bankForm(){openM(`<h2>Add bank account</h2><div class="f2"><div class="fg"><label>Bank</label><select class="in" id="b_bank">${BANKS.map(b=>`<option>${b}</option>`).join('')}<option>M-Pesa Till/Paybill</option></select></div><div class="fg"><label>Branch</label><input class="in" id="b_branch" value="Garissa"></div>
  <div class="fg"><label>Account name</label><input class="in" id="b_name" value="Northworld Supermarket"></div><div class="fg"><label>Account number *</label><input class="in" id="b_acc"></div><div class="fg"><label>Type</label><select class="in" id="b_type"><option>Current</option><option>Current (Islamic)</option><option>Savings</option><option>Mobile money</option></select></div><div class="fg"><label>Opening balance</label><input class="in" type="number" id="b_bal" value="0"></div></div>
  <div class="fg"><label>Used for</label><input class="in" id="b_use" placeholder="e.g. Branch banking"></div><div class="row"><span class="sp"></span><button class="btn" onclick="closeM()">Cancel</button><button class="btn p" onclick="bankSave()">Save</button></div>`)}
@@ -1279,11 +1341,11 @@ V.employees=()=>{const E=S.employees.filter(e=>inB(e.branch)&&(e.name+e.pos+e.de
   <tfoot><tr><td>Total</td><td class="num">${kn(R.reduce((a,r)=>a+ +r.e.basic,0))}</td><td class="num">${kn(R.reduce((a,r)=>a+ +r.e.house,0))}</td><td class="num">${kn(R.reduce((a,r)=>a+ +r.e.transport,0))}</td><td class="num">${kn(R.reduce((a,r)=>a+ +r.e.other,0))}</td><td class="num">${kn(T('gross'))}</td><td class="num">${kn(T('nssf'))}</td><td class="num">${kn(T('shif'))}</td><td class="num">${kn(T('ahl'))}</td><td class="num">${kn(T('paye'))}</td><td class="num">${kn(T('adv'))}</td><td class="num">${kn(T('net'))}</td><td></td></tr></tfoot></table></div>
   <p class="small muted">Statutory deductions (NSSF, SHIF, Housing levy, PAYE) are estimates for demonstration. Confirm current rates with KRA and your payroll adviser before paying.</p>`}
  if(empTab==='payroll'){const cur='PAY-'+dstr(mStart(0)).slice(0,7);const run=S.payruns.find(r=>r.id===cur);const tot=S.employees.reduce((a,e)=>{const p=calcPay(e);a.g+=p.gross;a.n+=p.net;return a},{g:0,n:0});
-  body=`<div class="card" style="background:#f6f8f3;box-shadow:none"><div class="row"><div><b>${mName(0)} payroll</b><div class="small muted">${S.employees.length} employees · gross ${ks(tot.g)} · net ${ks(tot.n)} · paid from ${bankN('BK3')}</div></div><span class="sp"></span>
+  body=`<div class="card" style="background:#F0FDF7;box-shadow:none"><div class="row"><div><b>${mName(0)} payroll</b><div class="small muted">${S.employees.length} employees · gross ${ks(tot.g)} · net ${ks(tot.n)} · paid from ${bankN('BK3')}</div></div><span class="sp"></span>
   ${!run||run.status==='Rejected'?(canSal?`<button class="btn p" onclick="payrollSubmit()">Submit for approval</button>`:'<span class="badge b-n">Not started</span>'):run.status==='Pending approval'?`<span class="badge b-a">Pending main admin approval</span>${isAdmin()?` <button class="btn sm p" onclick="approve('${(S.approvals.find(a=>a.ref===cur&&a.status==='Pending')||{}).id}')">Approve</button>`:''}`:run.status==='Approved'?(canSal?`<button class="btn o" onclick="payrollPay()">Pay salaries to banks</button>`:'<span class="badge b-b">Approved</span>'):`<span class="badge b-g">Paid ${run.paidOn}</span>`}</div></div>
   <div class="tw mt"><table><tr><th>Run</th><th>Period</th><th class="num">Gross</th><th class="num">Net</th><th>Status</th><th>Prepared by</th></tr>${S.payruns.map(r=>`<tr><td>${r.id}</td><td>${r.period}</td><td class="num">${ks(r.gross)}</td><td class="num">${ks(r.net)}</td><td><span class="badge ${r.status==='Paid'?'b-g':r.status==='Approved'?'b-b':r.status==='Rejected'?'b-r':'b-a'}">${r.status}</span></td><td>${esc(r.by)}</td></tr>`).join('')}</table></div>`}
  if(empTab==='leave')body=hrLeaveBody();if(empTab==='advances')body=hrAdvBody();if(empTab==='protocol')body=hrProtoBody();
- if(empTab==='performance')body=E.map(e=>`<div style="margin-bottom:10px"><div class="row"><span class="sp row" style="gap:8px">${av(e,24)}${e.name} <span class="small muted">· ${e.pos}</span></span><b>${e.perf}%</b></div><div class="bar"><i style="width:${e.perf}%;background:${e.perf>=85?'#15803d':e.perf>=75?'#7a8c4a':'#c23a2b'}"></i></div></div>`).join('');
+ if(empTab==='performance')body=E.map(e=>`<div style="margin-bottom:10px"><div class="row"><span class="sp row" style="gap:8px">${av(e,24)}${e.name} <span class="small muted">· ${e.pos}</span></span><b>${e.perf}%</b></div><div class="bar"><i style="width:${e.perf}%;background:${e.perf>=85?'#059669':e.perf>=75?'#6EE7B7':'#c23a2b'}"></i></div></div>`).join('');
  return `${roNote()}<div class="grid k4">${kpi('Staff',E.length,E.filter(e=>e.status==='Probation').length+' on probation')}${kpi('Present today',E.filter(e=>e.att==='Present').length,'','g')}${kpi('On leave',E.filter(e=>e.att==='On Leave').length,'','o')}${kpi('Monthly gross payroll',ks(E.reduce((a,e)=>a+gross(e),0)),'Net '+ks(E.reduce((a,e)=>a+calcPay(e).net,0)))}</div>
  <div class="card mt"><div class="tabs">${[['staff','Staff directory'],['attendance','Attendance & shifts'],['leave','Leave & permissions'],['advances','Salary advances'],['salary','Salaries'],['payroll','Payroll runs'],['performance','Performance'],['protocol','HR protocol']].map(([k,l])=>`<button class="${empTab===k?'on':''}" onclick="empTab='${k}';render()">${l}</button>`).join('')}</div>${body}</div>`};
 function empView(eid){const e=S.employees.find(x=>x.id===eid);if(!e)return;const p=calcPay(e);const canHR=!ro()&&['Super Admin','General Manager'].includes(S.role);
@@ -1381,7 +1443,7 @@ function rqSave(){const g=k=>$('#q_'+k).value.trim();const pid=g('pid');const it
 function rqView(rid){const r=S.requests.find(x=>x.id===rid);if(!r)return;const p=r.pid&&prod(r.pid);
  openM(`<h2>${r.id} · ${r.type}</h2><div class="row" style="margin-bottom:8px"><span class="badge ${RQS[r.status]}">${r.status}</span><span class="badge ${r.priority==='High'?'b-r':r.priority==='Medium'?'b-a':'b-n'}">${r.priority} priority</span>${overdue(r)?'<span class="badge b-r">Overdue</span>':''}</div>
  <table>${kv('Customer',esc(r.name||'Walk-in'))}${kv('Phone',esc(r.phone||'—'))}${kv('Request',esc(r.item)+(r.qty?' × '+r.qty:''))}${p?kv('Catalogue item',esc(p.name)+' · '+p.stock[r.branch]+' in stock at '+BR[r.branch]+' · '+ks(p.price)):''}${kv('Branch',BR[r.branch])}${kv('Channel',r.channel)}${kv('Logged by',esc(r.by)+' · '+r.date)}${kv('Assigned to',esc(r.assigned))}${kv('Due',r.due)}${r.note?kv('Notes',esc(r.note)):''}${r.resolution?kv('Resolution',esc(r.resolution)):''}${r.rating?kv('Customer rating','<span style="color:#f59e0b">'+'★'.repeat(r.rating)+'</span>'):''}</table>
- ${sec('History')}${r.hist.map(h=>`<div class="small" style="padding:4px 0;border-bottom:1px solid #eef1ea"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
+ ${sec('History')}${r.hist.map(h=>`<div class="small" style="padding:4px 0;border-bottom:1px solid #E6F6EE"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
  <div class="row" style="margin-top:14px">${openRq(r)&&!ro()?`<button class="btn p" onclick="rqUpdate('${rid}')">Update</button>`:''}${r.phone&&!ro()?`<button class="btn" onclick="notifyCust('${rid}')">✉ Notify customer</button>`:''}<span class="sp"></span>${docBar('req',rid)}<button class="btn" onclick="closeM()">Close</button></div>`)}
 function rqUpdate(rid){const r=S.requests.find(x=>x.id===rid);openM(`<h2>Update ${r.id}</h2><p class="small">${esc(r.item)} — ${esc(r.name||'Walk-in')}</p>
  <div class="f2"><div class="fg"><label>Status</label><select class="in" id="u_st" onchange="$('#u_rw').style.display=['Resolved','Closed'].includes(this.value)?'':'none'">${Object.keys(RQS).map(k=>`<option ${k===r.status?'selected':''}>${k}</option>`).join('')}</select></div><div class="fg"><label>Assign to</label><select class="in" id="u_as">${S.employees.map(e=>`<option ${e.name===r.assigned?'selected':''}>${esc(e.name)}</option>`).join('')}</select></div></div>
@@ -1527,7 +1589,7 @@ V.expenses=()=>{const E=S.expenses.filter(e=>inB(e.branch)&&e.date>=dstr(mStart(
  <div class="fg"><label>Description</label><input class="in" id="e_d"></div><button class="btn p" onclick="addExp()">Save expense</button>`:'<p class="muted">View only.</p>'}<p class="small muted">Expenses flow straight into the income statement and the monthly profit forecast.</p></div></div>
  <div class="card mt"><h3>Expense register — last two months <span class="r small muted">Total ${ks(E.reduce((a,e)=>a+e.amount,0))}</span></h3><div class="tw"><table><tr><th>Date</th><th>Category</th><th>Description</th><th>Branch</th><th>Method</th><th class="num">Amount</th><th></th></tr>${E.map(e=>`<tr><td>${e.date}</td><td><span class="badge b-n">${e.cat}</span></td><td>${esc(e.desc)}</td><td>${BR[e.branch]}</td><td>${e.method}</td><td class="num">${ks(e.amount)}</td><td>${canDel()||S.role==='Accountant'?`<button class="btn sm d" onclick="delAsk('expense','${e.id}')">🗑</button>`:''}</td></tr>`).join('')}</table></div></div>`};
 A.expenses=()=>{if(!hasChart())return;const by={};expIn(dstr(mStart(0)),TODAY).forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
- charts.push(new Chart($('#ce'),{type:'doughnut',data:{labels:Object.keys(by),datasets:[{data:Object.values(by),backgroundColor:['#14320f','#3a7d2a','#a6c48a','#7a8c4a','#15803d','#c23a2b','#94a3b8','#fbbf24']}]},options:{plugins:{legend:{position:'right'}}}}))};
+ charts.push(new Chart($('#ce'),{type:'doughnut',data:{labels:Object.keys(by),datasets:[{data:Object.values(by),backgroundColor:['#065F46','#059669','#6EE7B7','#6EE7B7','#059669','#c23a2b','#94a3b8','#fbbf24']}]},options:{plugins:{legend:{position:'right'}}}}))};
 function addExp(){const a=+$('#e_a').value;if(!a){toast('Enter an amount');return}const c=$('#e_c').value;S.expenses.unshift({id:id('X'),date:TODAY,cat:c,desc:$('#e_d').value||c,amount:a,branch:$('#e_b').value,method:$('#e_m').value});log('Expense recorded',c,'-',ks(a),'finance');toast('Expense saved — profit forecast updated');render()}
 
 /* ================= REPORTS ================= */
@@ -1613,15 +1675,15 @@ function repView(){const r=REPORTS.find(x=>x.id===repSel);const R=repData(repSel
  <button class="btn" onclick="csvDl('${repSel}')">⬇ Excel (CSV)</button><button class="btn" onclick="pdfDl('rep','${repSel}')">⬇ PDF</button><button class="btn wa" onclick="waOpen('rep','${repSel}')">💬 WhatsApp</button></div>
  <div class="card" id="repcard"><div class="rhead">${logoHTML(true)}<div><div class="t">${r.title}${r.opts?' — '+ropt(r.id):''}</div><div class="small muted">NORTHWORLD SUPERMARKET · Kismayu Road, Garissa</div></div><div class="sp"></div>
  <div class="small" style="text-align:right"><b>${S.branch==='All'?'All branches':BR[S.branch]}</b>${r.per?'<br>'+PERIODS[RF.period]+' ('+f+' to '+t+')':''}${r.dept&&RF.dept!=='All'?'<br>'+RF.dept:''}<br><span class="muted">Generated ${new Date().toLocaleString('en-GB')} by ${esc(user())}</span></div></div>
- ${R.summary?`<div class="summary" style="background:#f6f8f3;border-radius:10px;padding:12px 14px;margin-bottom:14px"><div class="row" style="margin-bottom:6px"><b>Summary</b><span class="sp"></span><button class="btn sm speak" id="spk" onclick="speak()">🔊 Read for me</button></div>${R.summary.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
+ ${R.summary?`<div class="summary" style="background:#F0FDF7;border-radius:10px;padding:12px 14px;margin-bottom:14px"><div class="row" style="margin-bottom:6px"><b>Summary</b><span class="sp"></span><button class="btn sm speak" id="spk" onclick="speak()">🔊 Read for me</button></div>${R.summary.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
  ${R.chart?'<canvas id="rch" height="90" style="margin-bottom:14px"></canvas>':''}
  <div class="tw"><table id="rep"><thead><tr>${th}</tr></thead><tbody>${R.rows.map(row=>`<tr>${row.map((c,i)=>`<td class="${isN(i)?'num':''}">${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan=${R.cols.length} class="muted">No records for this selection.</td></tr>`}</tbody>${R.foot?`<tfoot><tr>${R.foot.map((c,i)=>`<td class="${isN(i)?'num':''}">${c}</td>`).join('')}</tr></tfoot>`:''}</table></div>
  ${R.note?`<p class="small muted" style="margin-top:10px">${R.note}</p>`:''}<p class="small muted" style="margin-top:6px">All amounts in KES.</p></div>`}
 A.reports=()=>{if(!repSel||!hasChart()||!$('#rch'))return;const R=repData(repSel);
  if(R.chart==='fc'){const lab=[],act=[],fc=[];for(let o=-3;o<=3;o++){lab.push(mName(o).split(' ')[0]);if(o<0){const x=pl(dstr(mStart(o)),dstr(mEnd(o)));act.push(x.net);fc.push(null)}else{act.push(null);fc.push(forecast(o,fcG).net)}}
-  charts.push(new Chart($('#rch'),{type:'bar',data:{labels:lab,datasets:[{label:'Actual net profit',data:act,backgroundColor:'#14320f',borderRadius:5},{label:'Forecast net profit',data:fc,backgroundColor:'#7a8c4a',borderRadius:5}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))}
- if(R.chart==='period'){const k=Object.keys(R._g).sort();charts.push(new Chart($('#rch'),{type:'bar',data:{labels:k.map(x=>x.replace('Week of ','')),datasets:[{label:'Revenue',data:k.map(x=>R._g[x].r),backgroundColor:'#3a7d2a',borderRadius:4},{label:'Gross profit',data:k.map(x=>R._g[x].r-R._g[x].c),backgroundColor:'#7a8c4a',borderRadius:4}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1000)+'k'}}}}}))}
- if(R.chart==='dept'){charts.push(new Chart($('#rch'),{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(d=>R._s.byDept[d]),backgroundColor:'#3a7d2a',borderRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))}};
+  charts.push(new Chart($('#rch'),{type:'bar',data:{labels:lab,datasets:[{label:'Actual net profit',data:act,backgroundColor:'#065F46',borderRadius:5},{label:'Forecast net profit',data:fc,backgroundColor:'#6EE7B7',borderRadius:5}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))}
+ if(R.chart==='period'){const k=Object.keys(R._g).sort();charts.push(new Chart($('#rch'),{type:'bar',data:{labels:k.map(x=>x.replace('Week of ','')),datasets:[{label:'Revenue',data:k.map(x=>R._g[x].r),backgroundColor:'#059669',borderRadius:4},{label:'Gross profit',data:k.map(x=>R._g[x].r-R._g[x].c),backgroundColor:'#6EE7B7',borderRadius:4}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1000)+'k'}}}}}))}
+ if(R.chart==='dept'){charts.push(new Chart($('#rch'),{type:'bar',data:{labels:DEPTS,datasets:[{data:DEPTS.map(d=>R._s.byDept[d]),backgroundColor:'#059669',borderRadius:5}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))}};
 function copyRep(){const rows=[...document.querySelectorAll('#rep tr')].map(r=>[...r.children].map(c=>'"'+c.textContent.replace(/"/g,'""').trim()+'"').join(','));
  navigator.clipboard.writeText(rows.join('\n')).then(()=>toast('Report copied — paste into Excel or Sheets'),()=>toast('Copy not allowed here'))}
 
@@ -1630,7 +1692,7 @@ V.branches=()=>{const [f,t]=prange('30d');const d=BK.map(b=>{const x=pl(f,t,b);c
  return `<div class="card"><h3>Branch comparison — last 30 days</h3><canvas id="cb" height="110"></canvas></div><div class="card mt"><div class="tw"><table><tr><th>Branch</th><th class="num">Sales</th><th class="num">Gross profit</th><th class="num">Expenses + payroll</th><th class="num">Net profit</th><th class="num">Stock value</th><th class="num">Staff</th><th class="num">Avg staff perf.</th><th class="num">Low-stock items</th></tr>
  ${d.map(x=>`<tr><td><b>${BR[x.b]}</b></td><td class="num">${ks(x.rev)}</td><td class="num">${ks(x.gp)}</td><td class="num">${ks(x.exp+x.payroll)}</td><td class="num ${x.net>=0?'up':'dn'}"><b>${ks(x.net)}</b></td><td class="num">${ks(x.stock)}</td><td class="num">${x.staff}</td><td class="num">${x.perf}%</td><td class="num">${x.low}</td></tr>`).join('')}</table></div></div>`};
 A.branches=()=>{if(!hasChart())return;const [f,t]=prange('30d');const x=BK.map(b=>pl(f,t,b));
- charts.push(new Chart($('#cb'),{type:'bar',data:{labels:BK.map(b=>BR[b]),datasets:[{label:'Sales',data:x.map(v=>v.rev),backgroundColor:'#3a7d2a',borderRadius:6},{label:'Gross profit',data:x.map(v=>v.gp),backgroundColor:'#7a8c4a',borderRadius:6},{label:'Net profit',data:x.map(v=>v.net),backgroundColor:'#14320f',borderRadius:6}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))};
+ charts.push(new Chart($('#cb'),{type:'bar',data:{labels:BK.map(b=>BR[b]),datasets:[{label:'Sales',data:x.map(v=>v.rev),backgroundColor:'#059669',borderRadius:6},{label:'Gross profit',data:x.map(v=>v.gp),backgroundColor:'#6EE7B7',borderRadius:6},{label:'Net profit',data:x.map(v=>v.net),backgroundColor:'#065F46',borderRadius:6}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>(v/1e6).toFixed(1)+'M'}}}}}))};
 
 /* ================= AUDIT ================= */
 let audQ='',audTab='trail',audT='all';
@@ -2106,11 +2168,11 @@ V.attendance=()=>{bioFix();hrLeaveSync();const B=attBoard();const g=S.attCfg.gra
   ${B.map(x=>`<tr><td><div class="row" style="gap:8px;flex-wrap:nowrap">${av(x.e,30)}<div><b>${esc(x.e.name)}</b><div class="small muted">${esc(x.e.pos)}</div></div></div></td><td class="small">${BR[x.e.branch]}</td><td class="small" style="white-space:nowrap">${esc(x.e.shift||'—')}</td>
   <td><b>${x.r&&x.r.in?x.r.in:'—'}</b></td><td>${x.r&&x.r.out?x.r.out:'—'}</td><td class="small">${x.r&&x.r.method?(x.r.method==='Face'?'🙂 Face':'👆 Finger'):'—'}</td><td class="num ${x.r&&x.r.late>g?'dn':''}">${x.r&&x.r.late?x.r.late+' min':'—'}</td><td class="num">${x.r&&x.r.hours?x.r.hours:'—'}</td><td><span class="badge ${x.cls}">${x.st}</span></td>
   <td>${(x.cls==='b-r'||(x.r&&x.r.late>g))&&!ro()?`<button class="btn sm wa" onclick="lateWa('${x.e.id}','${x.r?'Late':'Not reported'}')">💬</button>`:''}</td></tr>`).join('')}</table></div>`;
- if(attTab==='kiosk')body=`<div class="grid k2"><div class="card" style="box-shadow:none;background:#14320f;color:#fff;text-align:center;padding:26px"><div class="small" style="opacity:.7;letter-spacing:1px">NORTHWORLD · BIOMETRIC TERMINAL</div><div style="font-size:42px;font-weight:800;margin:10px 0" id="kclock">${nowT().slice(0,5)}</div>
+ if(attTab==='kiosk')body=`<div class="grid k2"><div class="card" style="box-shadow:none;background:#065F46;color:#fff;text-align:center;padding:26px"><div class="small" style="opacity:.7;letter-spacing:1px">NORTHWORLD · BIOMETRIC TERMINAL</div><div style="font-size:42px;font-weight:800;margin:10px 0" id="kclock">${nowT().slice(0,5)}</div>
   <div class="small" style="opacity:.8;margin-bottom:14px">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</div>
-  <select class="in" id="k_d" style="margin-bottom:8px;color:#13200f">${S.bioDev.map(d=>`<option value="${d.id}" ${d.status!=='Online'?'disabled':''}>${esc(d.name)}${d.status!=='Online'?' (offline)':''}</option>`).join('')}</select>
-  <select class="in" id="k_e" style="margin-bottom:12px;color:#13200f"><option value="">— Staff member at the scanner (simulation) —</option>${S.employees.filter(e=>e.status!=='Exited').map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(e.pos)}</option>`).join('')}</select>
-  <div class="row" style="justify-content:center;gap:10px"><button class="btn" style="font-size:16px;padding:14px 18px;color:#13200f" onclick="kScan('Fingerprint')">👆 Fingerprint</button><button class="btn" style="font-size:16px;padding:14px 18px;color:#13200f" onclick="kScan('Face')">🙂 Face</button></div>
+  <select class="in" id="k_d" style="margin-bottom:8px;color:#0B2B22">${S.bioDev.map(d=>`<option value="${d.id}" ${d.status!=='Online'?'disabled':''}>${esc(d.name)}${d.status!=='Online'?' (offline)':''}</option>`).join('')}</select>
+  <select class="in" id="k_e" style="margin-bottom:12px;color:#0B2B22"><option value="">— Staff member at the scanner (simulation) —</option>${S.employees.filter(e=>e.status!=='Exited').map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(e.pos)}</option>`).join('')}</select>
+  <div class="row" style="justify-content:center;gap:10px"><button class="btn" style="font-size:16px;padding:14px 18px;color:#0B2B22" onclick="kScan('Fingerprint')">👆 Fingerprint</button><button class="btn" style="font-size:16px;padding:14px 18px;color:#0B2B22" onclick="kScan('Face')">🙂 Face</button></div>
   <div id="k_out" style="margin-top:16px;min-height:90px"></div></div>
   <div><div class="alert" style="background:var(--brandSoft);color:var(--brand)">This screen simulates a biometric terminal. In real use, staff simply place a finger or look at the device at the door; it identifies them and sends the time to the system automatically. Clock-in and clock-out alternate.</div>
   <h3 style="margin-top:14px">Recent scans</h3>${S.att.filter(r=>r.date===TODAY&&r.in).sort((a,b)=>(b.out||b.in).localeCompare(a.out||a.in)).slice(0,8).map(r=>{const e=S.employees.find(x=>x.id===r.eid);return `<div class="cl"><span class="n">${av(e,26)} ${esc(e.name)}</span><span class="small">${r.out?'OUT '+r.out:'IN '+r.in}</span><span class="badge ${r.late>g?'b-a':'b-g'}">${r.status}</span></div>`}).join('')}</div></div>`;
@@ -2121,10 +2183,10 @@ V.attendance=()=>{bioFix();hrLeaveSync();const B=attBoard();const g=S.attCfg.gra
  if(attTab==='enrol')body=`<h3>Devices</h3><div class="tw"><table><tr><th>Device</th><th>Branch</th><th>Type</th><th>Status</th><th>Scans today</th></tr>${S.bioDev.map(d=>`<tr><td><b>${esc(d.name)}</b><br><span class="small muted">${d.id}</span></td><td>${BR[d.branch]}</td><td>${d.type}</td><td><span class="badge ${d.status==='Online'?'b-g':'b-r'}">${d.status}</span></td><td>${S.att.filter(r=>r.date===TODAY&&r.dev===d.id).length}</td></tr>`).join('')}</table></div>
   <h3 style="margin-top:16px">Staff enrolment</h3><div class="tw"><table><tr><th>Staff</th><th>Branch</th><th>Fingerprint</th><th>Face</th><th>Enrolled</th><th></th></tr>${S.employees.filter(e=>e.status!=='Exited'&&inB(e.branch)).map(e=>`<tr><td><div class="row" style="gap:8px;flex-wrap:nowrap">${av(e,28)}${esc(e.name)}</div></td><td class="small">${BR[e.branch]}</td><td>${e.bio.finger?'<span class="badge b-g">✓ Enrolled</span>':'<span class="badge b-r">Not enrolled</span>'}</td><td>${e.bio.face?'<span class="badge b-g">✓ Enrolled</span>':'<span class="badge b-n">—</span>'}</td><td class="small">${e.bio.enrolled||'—'}</td><td>${canM?`<button class="btn sm" onclick="enrolForm('${e.id}')">${e.bio.finger||e.bio.face?'Re-enrol':'Enrol'}</button>`:''}</td></tr>`).join('')}</table></div>`;
  if(attTab==='rules')body=`<div class="grid k2"><div><div class="fg"><label>Grace period before counted late (minutes)</label><input class="in" type="number" id="ar_g" value="${S.attCfg.grace}" ${canM?'':'disabled'}></div><div class="fg"><label>Mark "not reported" after (minutes past shift start)</label><input class="in" type="number" id="ar_a" value="${S.attCfg.absentAfter}" ${canM?'':'disabled'}></div><div class="fg"><label>Early-leave grace (minutes)</label><input class="in" type="number" id="ar_e" value="${S.attCfg.earlyGrace}" ${canM?'':'disabled'}></div>${canM?'<button class="btn p" onclick="attRules()">Save rules</button>':''}</div>
-  <div class="card" style="box-shadow:none;background:#fafbf8"><h3>How shift control works</h3><div class="small">✔ Staff clock in and out on the biometric device — nobody can clock in for someone else<br>✔ Lateness is measured against each person's shift in HR & Staff<br>✔ Late arrivals, people not reported and early leavers appear on the dashboard and in 🔔 alerts at once<br>✔ One tap sends the staff member a WhatsApp notice; every notice is logged<br>✔ Cashiers who have not clocked in see a warning at the till<br>✔ Hours, lateness and overtime feed the attendance report for payroll</div></div></div>`;
+  <div class="card" style="box-shadow:none;background:#F7FDFA"><h3>How shift control works</h3><div class="small">✔ Staff clock in and out on the biometric device — nobody can clock in for someone else<br>✔ Lateness is measured against each person's shift in HR & Staff<br>✔ Late arrivals, people not reported and early leavers appear on the dashboard and in 🔔 alerts at once<br>✔ One tap sends the staff member a WhatsApp notice; every notice is logged<br>✔ Cashiers who have not clocked in see a warning at the till<br>✔ Hours, lateness and overtime feed the attendance report for payroll</div></div></div>`;
  return `<div class="grid k5">${kpi('On duty now',cnt(x=>x.r&&x.r.in&&!x.r.out),cnt(x=>x.r&&x.r.out)+' clocked out','g')}${kpi('Late today',late.length,late.map(x=>x.e.name.split(' ')[0]).join(', ')||'None','o')}${kpi('Not reported',notin.length,notin.map(x=>x.e.name.split(' ')[0]).join(', ')||'None','rd')}${kpi('On leave',cnt(x=>x.r&&x.r.status==='Leave'))}${kpi('Devices online',S.bioDev.filter(d=>d.status==='Online').length+' / '+S.bioDev.length,S.bioDev.filter(d=>d.status!=='Online').map(d=>BR[d.branch]+' offline').join(', '))}</div>
  <div class="card mt"><h3>🕒 Biometric attendance <span class="r small muted">Grace ${g} min · fingerprint & face</span></h3><div class="tabs">${[['today','Today'],['kiosk','Clock-in terminal'],['log','Attendance log'],['enrol','Enrolment & devices'],['rules','Rules']].map(([k,l])=>`<button class="${attTab===k?'on':''}" onclick="attTab='${k}';render()">${l}</button>`).join('')}</div>${body}</div>`};
-function attPending(){const P=S.attNotes.filter(n=>n.date===TODAY&&!n.sent);if(!P.length)return '';return `<div class="card" style="box-shadow:none;border-color:#d3dabd;background:#f8faf3;margin-bottom:12px"><h3>⏰ Attendance alerts to send <span class="badge b-a">${P.length}</span></h3>${P.map(n=>{const e=S.employees.find(x=>x.id===n.eid);return `<div class="alert" style="background:#fff">${av(e,26)}<b>${esc(e.name)}</b><span class="small">${n.kind==='Late'?`clocked in ${n.t} — ${n.mins} min late`:n.kind==='Left early'?`left at ${n.t} — ${n.mins} min early`:`not reported (shift ${e.shift})`}</span><span class="sp"></span><button class="btn sm wa" onclick="lateWa('${e.id}','${n.kind}')">💬 Notify</button><button class="btn sm" onclick="attDismiss('${n.id}')">Dismiss</button></div>`}).join('')}</div>`}
+function attPending(){const P=S.attNotes.filter(n=>n.date===TODAY&&!n.sent);if(!P.length)return '';return `<div class="card" style="box-shadow:none;border-color:#A7F3D0;background:#F0FDF7;margin-bottom:12px"><h3>⏰ Attendance alerts to send <span class="badge b-a">${P.length}</span></h3>${P.map(n=>{const e=S.employees.find(x=>x.id===n.eid);return `<div class="alert" style="background:#fff">${av(e,26)}<b>${esc(e.name)}</b><span class="small">${n.kind==='Late'?`clocked in ${n.t} — ${n.mins} min late`:n.kind==='Left early'?`left at ${n.t} — ${n.mins} min early`:`not reported (shift ${e.shift})`}</span><span class="sp"></span><button class="btn sm wa" onclick="lateWa('${e.id}','${n.kind}')">💬 Notify</button><button class="btn sm" onclick="attDismiss('${n.id}')">Dismiss</button></div>`}).join('')}</div>`}
 function attDismiss(nid){const n=S.attNotes.find(x=>x.id===nid);n.sent=true;n.dismissed=user();render()}
 function lateWa(eid,kind){waOpen('late',eid+'|'+kind)}
 function kScan(method){const eid=$('#k_e').value,dev=$('#k_d').value;const o=$('#k_out');if(!eid){o.innerHTML='<div class="small" style="opacity:.8">Choose who is at the scanner (simulation)</div>';return}
@@ -2144,7 +2206,7 @@ setInterval(()=>{const k=$('#kclock');if(k)k.textContent=nowT().slice(0,5)},1000
 function attDashCard(){if(!S.att)return '';bioFix();const B=attBoard(),g=S.attCfg.grace;const late=B.filter(x=>x.r&&x.r.late>g),notin=B.filter(x=>x.cls==='b-r'&&!x.r),early=B.filter(x=>x.r&&x.r.early>S.attCfg.earlyGrace);const on=B.filter(x=>x.r&&x.r.in&&!x.r.out).length;
  return `<div class="card mt"><h3>🕒 Staff attendance today <span class="badge b-n">biometric</span><span class="r"><button class="btn sm" onclick="go('attendance')">Open attendance</button></span></h3>
  <div class="mini" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px"><div><div class="l">On duty</div><div class="v up">${on}</div></div><div><div class="l">Late</div><div class="v" style="color:var(--amber)">${late.length}</div></div><div><div class="l">Not reported</div><div class="v dn">${notin.length}</div></div><div><div class="l">Left early</div><div class="v">${early.length}</div></div></div>
- ${[...notin.map(x=>({x,t:`Not reported — shift started ${mt(x.sh.s)}`,k:'Not reported',c:'var(--redSoft)'})),...late.map(x=>({x,t:`Late ${x.r.late} min — clocked in ${x.r.in} (shift ${mt(x.sh.s)}) by ${x.r.method.toLowerCase()}`,k:'Late',c:'var(--amberSoft)'})),...early.map(x=>({x,t:`Left ${x.r.early} min early at ${x.r.out}`,k:'Left early',c:'#f6f8f3'}))].map(o=>`<div class="alert" style="background:${o.c}">${av(o.x.e,26)}<b>${esc(o.x.e.name)}</b><span class="small muted">${esc(o.x.e.pos)} · ${BR[o.x.e.branch]}</span><span class="sp small">${o.t}</span>${ro()?'':`<button class="btn sm wa" onclick="lateWa('${o.x.e.id}','${o.k}')">💬</button>`}</div>`).join('')||'<p class="small up">Everyone due has clocked in on time.</p>'}</div>`}
+ ${[...notin.map(x=>({x,t:`Not reported — shift started ${mt(x.sh.s)}`,k:'Not reported',c:'var(--redSoft)'})),...late.map(x=>({x,t:`Late ${x.r.late} min — clocked in ${x.r.in} (shift ${mt(x.sh.s)}) by ${x.r.method.toLowerCase()}`,k:'Late',c:'var(--amberSoft)'})),...early.map(x=>({x,t:`Left ${x.r.early} min early at ${x.r.out}`,k:'Left early',c:'#F0FDF7'}))].map(o=>`<div class="alert" style="background:${o.c}">${av(o.x.e,26)}<b>${esc(o.x.e.name)}</b><span class="small muted">${esc(o.x.e.pos)} · ${BR[o.x.e.branch]}</span><span class="sp small">${o.t}</span>${ro()?'':`<button class="btn sm wa" onclick="lateWa('${o.x.e.id}','${o.k}')">💬</button>`}</div>`).join('')||'<p class="small up">Everyone due has clocked in on time.</p>'}</div>`}
 const _docSpec3=docSpec;
 docSpec=function(kind,rid){if(kind!=='late')return _docSpec3(kind,rid);const [eid,k]=rid.split('|');const e=S.employees.find(x=>x.id===eid);if(!e)return null;const r=attToday(eid);const sh=shiftOf(e);const first=e.name.split(' ')[0];
  const txt=k==='Late'?`Assalamu alaikum ${first},\n\n*Northworld Supermarket — late reporting*\nYour shift today started at ${mt(sh.s)}. The biometric system recorded your arrival at *${r?r.in:'—'}* (${r?r.late:0} minutes late).\nThis month you have been late ${S.att.filter(x=>x.eid===eid&&x.date>=dstr(mStart(0))&&x.late>S.attCfg.grace).length} time(s).\nPlease report on time. Thank you.`
@@ -2198,7 +2260,7 @@ function hrReqHTML(L){return `<div class="tw"><table><tr><th>Request</th><th>Sta
 function hrLeaveBody(){const can=!ro()&&['Super Admin','General Manager'].includes(S.role);const L=S.hrReq.filter(r=>r.type!=='adv'&&inB((S.employees.find(e=>e.id===r.eid)||{}).branch||'B1'));
  const away=S.employees.filter(e=>onLeave(e.id)||S.hrReq.find(r=>r.type==='leave'&&r.eid===e.id&&r.status==='Approved'&&r.from>TODAY&&r.from<=addD(14)));
  return `<div class="row" style="margin-bottom:10px"><span class="small muted">Leave and short permissions out of work. Every request is approved in the system before the person leaves — emergencies can be recorded within 24 hours.</span><span class="sp"></span>${can?'<button class="btn p" onclick="leaveForm()">+ Leave request</button><button class="btn" onclick="permForm()">+ Permission (hours)</button>':''}</div>
- ${away.length?`<div class="card" style="box-shadow:none;background:#f6f8f3;margin-bottom:12px"><h3>🏖 Away now & next 14 days</h3>${away.map(e=>{const r=S.hrReq.filter(x=>x.type==='leave'&&x.eid===e.id&&x.status==='Approved'&&x.to>=TODAY)[0];return `<div class="alert" style="background:#fff">${av(e,24)}<b>${esc(e.name)}</b><span class="small">${esc(r.kind)} · ${r.from} → ${r.to}</span><span class="sp small muted">cover: ${esc(r.handover||'—')}</span>${onLeave(e.id)?'<span class="badge b-b">Away now</span>':'<span class="badge b-n">Upcoming</span>'}</div>`}).join('')}</div>`:''}
+ ${away.length?`<div class="card" style="box-shadow:none;background:#F0FDF7;margin-bottom:12px"><h3>🏖 Away now & next 14 days</h3>${away.map(e=>{const r=S.hrReq.filter(x=>x.type==='leave'&&x.eid===e.id&&x.status==='Approved'&&x.to>=TODAY)[0];return `<div class="alert" style="background:#fff">${av(e,24)}<b>${esc(e.name)}</b><span class="small">${esc(r.kind)} · ${r.from} → ${r.to}</span><span class="sp small muted">cover: ${esc(r.handover||'—')}</span>${onLeave(e.id)?'<span class="badge b-b">Away now</span>':'<span class="badge b-n">Upcoming</span>'}</div>`}).join('')}</div>`:''}
  ${hrReqHTML(L)}<h3 style="margin-top:16px">Leave balances ${T0.getFullYear()}</h3><div class="tw"><table><tr><th>Staff</th>${['Annual leave','Sick leave','Compassionate (funeral)','Emergency leave'].map(k=>`<th class="num">${k.replace(' leave','').replace(' (funeral)','')}</th>`).join('')}<th class="num">Permissions (hrs, month)</th></tr>
  ${S.employees.filter(e=>inB(e.branch)&&e.status!=='Exited').map(e=>`<tr><td>${esc(e.name)}</td>${['Annual leave','Sick leave','Compassionate (funeral)','Emergency leave'].map(k=>{const b=lvBal(e.id,k);return `<td class="num ${b<=2?'dn':''}">${b} / ${LT[k].ent}</td>`}).join('')}<td class="num">${S.hrReq.filter(r=>r.type==='perm'&&r.eid===e.id&&r.status==='Approved'&&r.date>=dstr(mStart(0))).reduce((a,r)=>a+r.hours,0)}</td></tr>`).join('')}</table></div>`}
 function hrAdvBody(){const can=!ro()&&['Super Admin','General Manager','Accountant'].includes(S.role);const L=S.hrReq.filter(r=>r.type==='adv'&&inB((S.employees.find(e=>e.id===r.eid)||{}).branch||'B1'));const out=L.filter(r=>['Paid','Recovering'].includes(r.status)).reduce((a,r)=>a+(r.remaining||0),0);
@@ -2241,7 +2303,7 @@ function hrView(rid){const r=S.hrReq.find(x=>x.id===rid);const e=S.employees.fin
  <table>${r.type==='leave'?kv('Dates',r.from+' → '+r.to+' ('+r.days+' days)')+kv('Pay',LT[r.kind].pay)+kv('Balance after',lvBal(e.id,r.kind)-(r.status==='Approved'?0:r.days)+' / '+LT[r.kind].ent)+(r.relation?kv('Relationship',esc(r.relation)):'')+kv('Cover',esc(r.handover||'—'))+kv('Contact while away',esc(r.contact||'—'))+kv('Document',r.doc?'📎 '+esc(r.doc):(LT[r.kind].doc?'<span class="dn">Required: '+LT[r.kind].doc+'</span>':'—')):''}
  ${r.type==='perm'?kv('Date',r.date)+kv('Out',r.out+' → back '+r.back+' ('+r.hours+' h)'):''}${r.type==='adv'?kv('Amount',ks(r.amount))+kv('Repayment',ks(r.inst)+' × '+r.months+' month(s)')+(r.remaining!==undefined?kv('Still to recover',ks(r.remaining)):'')+((r.warn||[]).length?kv('Policy warnings','<span class="dn">'+r.warn.join('<br>')+'</span>'):''):''}
  ${kv('Reason',esc(r.reason))}${kv('Requested',r.d+' by '+esc(r.by))}${r.why?kv('Rejection reason',esc(r.why)):''}</table>
- ${sec('History')}${r.hist.map(h=>`<div class="small" style="padding:3px 0;border-bottom:1px solid #eef1ea"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
+ ${sec('History')}${r.hist.map(h=>`<div class="small" style="padding:3px 0;border-bottom:1px solid #E6F6EE"><span class="muted">${h[0]}</span> · ${esc(h[1])}</div>`).join('')}
  <div class="row" style="margin-top:14px">${a&&canApprove(a)?`<button class="btn d" onclick="rejectAsk('${a.id}')">✕ Reject</button><button class="btn p" onclick="approve('${a.id}')">✓ Approve</button>`:''}${docBar('hrreq',rid)}<span class="sp"></span><button class="btn" onclick="closeM()">Close</button></div>`)}
 const HRP=[
  ['1. Purpose','This protocol sets how Northworld Supermarket staff ask for time off, permission to leave work and salary advances, and how managers decide. Every request is made and decided in the system, so there is a record of who asked, who approved and when.'],
@@ -2255,7 +2317,7 @@ const HRP=[
  ['9. Records and abuse','All requests, decisions, documents and payments stay in the system and appear in the audit trail. Absence without approval is treated as unauthorised absence. False documents or repeated abuse lead to disciplinary action under the staff handbook.']];
 function hrProtoBody(){return `<div class="row" style="margin-bottom:12px"><span class="small muted">Share this protocol with all staff and keep a signed copy in each personnel file.</span><span class="sp"></span>${docBar('hrproto','all')}</div>
  <div class="grid k2"><div>${HRP.slice(0,5).map(p=>`<div style="margin-bottom:14px"><b>${p[0]}</b><div class="small" style="line-height:1.6;margin-top:3px">${p[1]}</div></div>`).join('')}</div><div>${HRP.slice(5).map(p=>`<div style="margin-bottom:14px"><b>${p[0]}</b><div class="small" style="line-height:1.6;margin-top:3px">${p[1]}</div></div>`).join('')}
- <div class="card" style="box-shadow:none;background:#fafbf8"><h3>Leave types at a glance</h3><table>${Object.entries(LT).map(([k,c])=>kv(k,`${c.ent} days · ${c.pay}${c.doc?' · '+c.doc:''}`)).join('')}</table></div></div></div>
+ <div class="card" style="box-shadow:none;background:#F7FDFA"><h3>Leave types at a glance</h3><table>${Object.entries(LT).map(([k,c])=>kv(k,`${c.ent} days · ${c.pay}${c.doc?' · '+c.doc:''}`)).join('')}</table></div></div></div>
  <p class="small muted">Entitlements follow the minimums of Kenya's Employment Act 2007. Confirm details with your HR or legal adviser before adopting this as company policy.</p>`}
 /* approvals, documents, self-service */
 const _caH=canApprove;canApprove=function(a){if(a&&a.type&&a.type.startsWith('hr_')){const r=S.hrReq.find(x=>x.id===a.ref);if(!r)return false;if(a.by===user()||empN(r.eid)===user())return false;
@@ -2397,14 +2459,14 @@ const V2 = {
   loading: () => `<div style="text-align:center;padding:60px 0"><div class="au-big">🛒</div><p class="au-lead">Checking your account…</p></div>`
 };
 function draw(){ const c = $c(); if(c) c.innerHTML = V2[A.view](); const f = c && c.querySelector('input'); if(f && innerWidth > 900) f.focus(); }
-function go(v, msg){ A.view = v; A.msg = msg || null; draw(); }
+function auGo(v, msg){ A.view = v; A.msg = msg || null; draw(); }
 const busy = (on, txt) => { const b = document.getElementById('au_go'); if(b){ b.disabled = on; if(txt) b.textContent = txt; } };
 
-window.nwGo = v => go(v);
+window.nwGo = v => auGo(v);
 window.nwMode = m => { A.mode = m; A.msg = null; draw(); };
-window.nwEye = (id, btn) => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; btn.style.color = i.type === 'text' ? '#3a7d2a' : ''; };
+window.nwEye = (id, btn) => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; btn.style.color = i.type === 'text' ? '#059669' : ''; };
 window.nwMeter = v => { let s = 0; if(v.length >= 8) s++; if(/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if(/\d/.test(v)) s++; if(/[^A-Za-z0-9]/.test(v) || v.length >= 12) s++;
-  const m = document.getElementById('au_mt'); if(m){ m.style.width = (s * 25) + '%'; m.style.background = ['#c23a2b','#c23a2b','#b56b00','#3a7d2a','#15803d'][s]; } };
+  const m = document.getElementById('au_mt'); if(m){ m.style.width = (s * 25) + '%'; m.style.background = ['#c23a2b','#c23a2b','#b56b00','#059669','#059669'][s]; } };
 window.nwDemo = () => { unlock(); if(!A.started){ A.started = true; window.__nwStart(); } };
 
 /* ---------- actions ---------- */
@@ -2412,7 +2474,7 @@ window.nwSignIn = async e => {
   e.preventDefault(); const em = document.getElementById('au_em').value.trim(), pw = document.getElementById('au_pw').value;
   busy(true, 'Signing in…');
   try{ await auth.signInWithEmailAndPassword(em, pw); }
-  catch(err){ go('signin', ['err', errText(err)]); document.getElementById('au_em').value = em; }
+  catch(err){ auGo('signin', ['err', errText(err)]); document.getElementById('au_em').value = em; }
 };
 window.nwSignUp = async e => {
   e.preventDefault(); const g = id => document.getElementById(id).value.trim();
@@ -2431,13 +2493,13 @@ window.nwSignUp = async e => {
 };
 window.nwForgot = async e => {
   e.preventDefault(); const em = document.getElementById('au_em').value.trim(); busy(true, 'Sending…');
-  try{ await auth.sendPasswordResetEmail(em); }catch(err){ if(err.code !== 'auth/user-not-found'){ go('forgot', ['err', errText(err)]); return; } }
-  go('signin', ['ok', 'If an account exists for <b>' + H(em) + '</b>, a reset link is on its way. Check your inbox and Spam folder.']);
+  try{ await auth.sendPasswordResetEmail(em); }catch(err){ if(err.code !== 'auth/user-not-found'){ auGo('forgot', ['err', errText(err)]); return; } }
+  auGo('signin', ['ok', 'If an account exists for <b>' + H(em) + '</b>, a reset link is on its way. Check your inbox and Spam folder.']);
 };
-window.nwResend = async () => { try{ await A.user.sendEmailVerification(); go('verify', ['ok','Sent again. It can take a minute to arrive.']); }catch(err){ go('verify', ['err', errText(err)]); } };
+window.nwResend = async () => { try{ await A.user.sendEmailVerification(); auGo('verify', ['ok','Sent again. It can take a minute to arrive.']); }catch(err){ auGo('verify', ['err', errText(err)]); } };
 window.nwCheckVerified = async () => { busy(true, 'Checking…'); try{ await A.user.reload(); await A.user.getIdToken(true); }catch(e){} afterAuth(auth.currentUser); };
 window.nwRecheck = () => { busy(true, 'Checking…'); afterAuth(auth.currentUser); };
-window.nwSignOut = async (why) => { try{ if(A.profile) safeLog('Signed out'); await auth.signOut(); }catch(e){} A.profile = null; lock(); go('signin', why ? ['info', why] : null); };
+window.nwSignOut = async (why) => { try{ if(A.profile) safeLog('Signed out'); await auth.signOut(); }catch(e){} A.profile = null; lock(); auGo('signin', why ? ['info', why] : null); };
 
 /* ---------- profile & access ---------- */
 async function ensureProfile(u){
@@ -2451,16 +2513,16 @@ async function ensureProfile(u){
 }
 async function afterAuth(u){
   A.user = u;
-  if(!u){ A.profile = null; lock(); if(A.view === 'loading' || !['signin','signup','forgot'].includes(A.view)) go('signin', A.msg); return; }
-  if(!u.emailVerified){ lock(); go('verify'); return; }
-  go('loading');
+  if(!u){ A.profile = null; lock(); if(A.view === 'loading' || !['signin','signup','forgot'].includes(A.view)) auGo('signin', A.msg); return; }
+  if(!u.emailVerified){ lock(); auGo('verify'); return; }
+  auGo('loading');
   let p;
   try{ p = await ensureProfile(u); }
-  catch(err){ lock(); go('signin', ['err', 'Could not load your account: ' + errText(err)]); try{ await auth.signOut(); }catch(e){} return; }
+  catch(err){ lock(); auGo('signin', ['err', 'Could not load your account: ' + errText(err)]); try{ await auth.signOut(); }catch(e){} return; }
   A.profile = p;
-  if(p.status === 'disabled'){ lock(); go('blocked'); return; }
-  if(p.status !== 'active' || !ROLES[p.role]){ lock(); go('pending'); return; }
-  if(A.mode === 'admin' && !ADMIN_ROLES.includes(p.role)){ await auth.signOut(); A.profile = null; go('signin', ['err', 'This is a staff account. Use the <b>Staff</b> tab to sign in.']); return; }
+  if(p.status === 'disabled'){ lock(); auGo('blocked'); return; }
+  if(p.status !== 'active' || !ROLES[p.role]){ lock(); auGo('pending'); return; }
+  if(A.mode === 'admin' && !ADMIN_ROLES.includes(p.role)){ await auth.signOut(); A.profile = null; auGo('signin', ['err', 'This is a staff account. Use the <b>Staff</b> tab to sign in.']); return; }
   enter(p);
 }
 function enter(p){
@@ -2530,12 +2592,12 @@ window.nwAcc = async (id, act) => {
 
 /* ---------- start ---------- */
 setImgs(); lock();
-if(!FB){ go('setup'); }
+if(!FB){ auGo('setup'); }
 else{
   firebase.initializeApp(NW_FIREBASE);
   auth = firebase.auth(); db = firebase.firestore();
   auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
-  go('loading');
+  auGo('loading');
   auth.onAuthStateChanged(u => afterAuth(u));
 }
 }
